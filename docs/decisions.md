@@ -2,6 +2,13 @@
 
 Short log of decisions and why. Newest first. How to add or supersede an entry: [workflow.md](workflow.md#decisions-log).
 
+## 2026-12-09 — Install cf as a pinned dev dependency
+
+- **Context:** CI deploys with Cloudflare's `cf` CLI, and `cloudflare.config.ts` imports from `cf/config`, so the package must be installed in the project (#4).
+- **Decision:** Add `cf` to `devDependencies` and run it with `npx cf`. `npm ci` installs the version locked in `package-lock.json`, in the devcontainer and in CI.
+- **Alternatives:** A global install in the devcontainer image and in CI (two versions to keep in step, and the config import still needs a local copy); `npx cf@<version>` without installing it (no types for the config).
+- **Consequences:** Upgrading `cf` is an ordinary dependency bump. The devcontainer needs no extra setup.
+
 ## 2026-12-09 — Pin prettier-plugin-astro to 0.14.x
 
 - **Context:** `prettier-plugin-astro` 1.x parses `.astro` files into a new AST that `prettier-plugin-tailwindcss` (0.8.1, the latest) can't read, so it never sorts Tailwind classes in `.astro` files (#3).

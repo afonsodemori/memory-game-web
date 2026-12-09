@@ -2,6 +2,8 @@
 
 # build output
 dist/
+# cf build output
+.cloudflare/
 # generated types
 .astro/
 
