@@ -1,0 +1,23 @@
+{
+  "name": "memory-game-web",
+  "dockerComposeFile": "compose.yml",
+  "service": "app",
+  "workspaceFolder": "/memory-game-web",
+
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "EditorConfig.EditorConfig",
+        "esbenp.prettier-vscode",
+        "mkhl.shfmt",
+        "redhat.vscode-yaml",
+        "Anthropic.claude-code",
+        "dbaeumer.vscode-eslint",
+        "bradlc.vscode-tailwindcss",
+        "astro-build.astro-vscode"
+      ]
+    }
+  },
+
+  "postCreateCommand": "bash .devcontainer/install.sh"
+}
