@@ -31,7 +31,7 @@ How we work on this project. The reasons behind these rules are in [decisions.md
 | `<type>/<issue>-<slug>` | Work. `<type>` is `feature`, `fix`, `chore`, `docs`, `refactor` or `test`, e.g. `feature/12-card-flip`. | `develop`    | `develop` |
 | `hotfix/<issue>-<slug>` | Urgent production fix.                                                                                  | `main`       | `main`    |
 
-A repository ruleset protects `main` and `develop`: changes land only through PRs, with no force-push and no deletion. Rebase-merge is disabled, and merged head branches are deleted automatically.
+A repository ruleset protects `main` and `develop`: changes land only through PRs that pass the `check` status check ([CI](../.github/workflows/ci.yml)), with no force-push and no deletion. Rebase-merge is disabled, and merged head branches are deleted automatically.
 
 ## Commits
 
@@ -42,7 +42,7 @@ A repository ruleset protects `main` and `develop`: changes land only through PR
 - **Title:** a Conventional Commit. A squash-merge uses the PR title and body as the commit on the target branch (repository setting).
 - **Body:** what and why, `Closes #N`, and how it was verified.
 - **Same PR:** the code, its tests, and every doc the change affects ([Documentation](#documentation)).
-- **Before opening:** every check in [AGENTS.md → Commands](../AGENTS.md#commands) passes.
+- **Before opening:** every check in [AGENTS.md → Commands](../AGENTS.md#commands) passes. CI runs them again on every PR, as the `check` job.
 
 | PR                                                            | Merge method                         |
 | ------------------------------------------------------------- | ------------------------------------ |
@@ -74,7 +74,7 @@ A release is a [SemVer](https://semver.org/) tag `vX.Y.Z` on `main` with a GitHu
 | Staging     | https://memory-game.staging.afonso.dev | `develop`    | Cloudflare Access login |
 | Production  | https://memory-game.afonso.dev         | `main`       | Public                  |
 
-GitHub Actions deploys with `cf` ([why](decisions.md#2026-12-09--deploy-to-cloudflare-workers-via-github-actions)). Agents can't pass Cloudflare Access; they verify against a local build ([Commands](../AGENTS.md#commands)).
+The [CI workflow](../.github/workflows/ci.yml) deploys with `cf` on every push to `develop` or `main` ([why](decisions.md#2026-12-09--deploy-to-cloudflare-workers-via-github-actions)). To redeploy, run the workflow manually on that branch (**Actions → CI → Run workflow**). Agents can't pass Cloudflare Access; they verify against a local build ([Commands](../AGENTS.md#commands)).
 
 ## Documentation
 
