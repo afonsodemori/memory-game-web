@@ -2,6 +2,13 @@
 
 Short log of decisions and why. Newest first. How to add or supersede an entry: [workflow.md](workflow.md#decisions-log).
 
+## 2026-12-09 — Pin prettier-plugin-astro to 0.14.x
+
+- **Context:** `prettier-plugin-astro` 1.x parses `.astro` files into a new AST that `prettier-plugin-tailwindcss` (0.8.1, the latest) can't read, so it never sorts Tailwind classes in `.astro` files (#3).
+- **Decision:** Keep `prettier-plugin-astro` on `^0.14.1`, the last release on the old AST, which sorts both `class` and `class:list`.
+- **Alternatives:** `prettier-plugin-astro` 1.x without class sorting in `.astro` files; a `*.astro` parser override (doesn't help: the AST is the problem).
+- **Consequences:** We run an older Astro formatter. Move to 1.x once `prettier-plugin-tailwindcss` supports its AST; check that class sorting works in an `.astro` file before upgrading.
+
 ## 2026-12-09 — Version releases with SemVer tags and GitHub Releases
 
 - **Context:** Production deploys from `main`; we need a name for what is live and a known version to roll back to.
