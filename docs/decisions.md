@@ -1,0 +1,66 @@
+# Decisions
+
+Short log of decisions and why. Newest first. How to add or supersede an entry: [workflow.md](workflow.md#decisions-log).
+
+## 2026-12-09 — Version releases with SemVer tags and GitHub Releases
+
+- **Context:** Production deploys from `main`; we need a name for what is live and a known version to roll back to.
+- **Decision:** Every release is a SemVer tag on `main` with a GitHub Release whose notes are generated from the squash-merged PR titles ([Releases](workflow.md#releases)).
+- **Alternatives:** CalVer tags (no bump decisions, but the version says nothing about the change); no tags (nothing names a deploy).
+- **Consequences:** Conventional Commit types decide the bump. No extra tooling.
+
+## 2026-12-09 — Deploy to Cloudflare Workers via GitHub Actions
+
+- **Context:** The site is static and runs on Cloudflare (staging and production). The repository is public, so Actions minutes and rulesets are free.
+- **Decision:** Serve the build as Cloudflare Workers static assets. GitHub Actions runs the PR checks and deploys `develop` to staging and `main` to production with Cloudflare's `cf` CLI ([Environments](workflow.md#environments)).
+- **Alternatives:** Cloudflare Workers Builds (Cloudflare's Git integration; PR checks would still need a second system); Cloudflare Pages (Cloudflare recommends Workers for new projects); Wrangler (Cloudflare recommends `cf` since its 1.0 and plans to deprecate Wrangler).
+- **Consequences:** CI installs a pinned `cf` version. Any Worker config goes in `cloudflare.config.ts`. The Cloudflare API token and account ID live in GitHub secrets. The CI check becomes a required status check in the ruleset. Staging stays behind Cloudflare Access.
+
+## 2026-12-09 — Agents push, open PRs and merge only when asked
+
+- **Context:** AI agents do much of the development, with a limited GitHub token and possibly Cloudflare access.
+- **Decision:** Agents work locally on their own; anything that leaves the machine or changes shared state waits for the developer's request ([Roles](workflow.md#roles)).
+- **Alternatives:** Agents push and open PRs on their own (less control over what gets shared).
+- **Consequences:** The developer sees local commits before anything is shared.
+
+## 2026-12-09 — Plans in GitHub Issues, living docs in docs/
+
+- **Context:** Any agent or developer should be able to implement a plan without re-planning, and find current behavior without reading history.
+- **Decision:** An accepted plan becomes a GitHub Issue, frozen once closed. `docs/` (this log, the workflow and per-feature specs) is the source of truth, with one home per fact ([Documentation](workflow.md#documentation)).
+- **Alternatives:** Documentation only in Issues and PRs (it drifts and scatters); one ADR file per decision (more files than a small project needs).
+- **Consequences:** Every PR updates the docs it affects. Issues are history, not reference.
+
+## 2026-12-09 — Git-flow-lite branching with Conventional Commits
+
+- **Context:** Staging and production need separate sources, and the history should read as one change per line.
+- **Decision:** `develop` feeds staging and `main` feeds production. Work branches squash into `develop`; releases and back-merges use merge commits; commits and PR titles follow Conventional Commits ([Branches](workflow.md#branches), [Pull requests](workflow.md#pull-requests)).
+- **Alternatives:** GitHub flow (a single branch, no staging gate); full git-flow (release branches are overkill here).
+- **Consequences:** Hotfixes need a back-merge into `develop`. PR titles must be valid commit messages.
+
+## 2026-12-09 — Keep dependencies minimal
+
+- **Context:** A small static game; every dependency is upkeep, and runtime ones add bundle weight.
+- **Decision:** Add a dependency only with a reason recorded in this log ([Dependencies](workflow.md#dependencies)).
+- **Alternatives:** Add libraries freely.
+- **Consequences:** Platform and Astro features come first.
+
+## 2026-12-09 — Toolchain: Node 24, npm, TypeScript strict, Vitest, Prettier
+
+- **Context:** One toolchain for the devcontainer and CI, with type safety and consistent formatting.
+- **Decision:** Node 24 with npm; TypeScript strict, checked by `astro check`; Vitest for tests; Prettier with `prettier-plugin-astro` and `prettier-plugin-tailwindcss` (sorts class names).
+- **Alternatives:** pnpm (one more tool to install); Jest (Vitest reuses Astro's Vite setup); ESLint with typescript-eslint and eslint-plugin-astro (dropped: TypeScript strict, `astro check` and Prettier cover our needs without three more dev dependencies).
+- **Consequences:** No ESLint in the devcontainer or the editor settings. Revisit ESLint if bugs slip through that a linter would catch.
+
+## 2026-12-09 — Style with Tailwind and daisyUI
+
+- **Context:** The game needs a consistent, themeable UI without hand-written component CSS.
+- **Decision:** Tailwind CSS utilities with daisyUI components and themes.
+- **Alternatives:** Scoped Astro styles (more CSS to write and keep consistent); Tailwind alone (buttons, modals and themes built by hand).
+- **Consequences:** Markup carries class lists, sorted by Prettier.
+
+## 2026-12-09 — Static Astro site, no backend, no UI framework
+
+- **Context:** A memory game runs entirely in the browser; nothing needs a server.
+- **Decision:** Astro with static output. Game logic in framework-free TypeScript modules, unit-tested; UI as Astro components with client-side `<script>`s.
+- **Alternatives:** A React or Svelte island (a runtime dependency we don't need); plain Vite and TypeScript (no pages, layouts or components).
+- **Consequences:** Any static host works. Game state lives in the browser.
