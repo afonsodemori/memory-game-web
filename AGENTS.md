@@ -12,7 +12,7 @@ Guide for agents working in this repository. What the project is: [README.md](RE
 
 - VS Code devcontainer ([.devcontainer/](.devcontainer/)) with Node 24 and npm. No Docker inside the container.
 - `gh` is authenticated with a fine-grained token with limited permissions. If a call is refused, tell the developer instead of working around it.
-- A Cloudflare CLI (`cf`) may be available for Workers infrastructure. There is no wrangler; deploys run elsewhere ([Environments](docs/workflow.md#environments)).
+- Cloudflare's CLI `cf` may be available for Workers infrastructure. Deploys run in CI, not from here ([Environments](docs/workflow.md#environments)).
 
 ## Commands
 

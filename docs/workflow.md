@@ -74,7 +74,7 @@ A release is a [SemVer](https://semver.org/) tag `vX.Y.Z` on `main` with a GitHu
 | Staging     | https://memory-game.staging.afonso.dev | `develop`    | Cloudflare Access login |
 | Production  | https://memory-game.afonso.dev         | `main`       | Public                  |
 
-How deploys run: [decision](decisions.md#2026-12-09--deploy-to-cloudflare-workers-via-github-actions). Agents can't pass Cloudflare Access; they verify against a local build ([Commands](../AGENTS.md#commands)).
+GitHub Actions deploys with `cf` ([why](decisions.md#2026-12-09--deploy-to-cloudflare-workers-via-github-actions)). Agents can't pass Cloudflare Access; they verify against a local build ([Commands](../AGENTS.md#commands)).
 
 ## Documentation
 

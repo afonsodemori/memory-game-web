@@ -11,10 +11,10 @@ Short log of decisions and why. Newest first. How to add or supersede an entry: 
 
 ## 2026-12-09 — Deploy to Cloudflare Workers via GitHub Actions
 
-- **Context:** The site is static and runs on Cloudflare (staging and production). The devcontainer has no wrangler. The repository is public, so Actions minutes and rulesets are free.
-- **Decision:** Serve the build as Cloudflare Workers static assets. GitHub Actions runs the PR checks and deploys `develop` to staging and `main` to production; wrangler runs only in CI ([Environments](workflow.md#environments)).
-- **Alternatives:** Cloudflare Workers Builds (Cloudflare's Git integration; PR checks would still need a second system); Cloudflare Pages (Cloudflare recommends Workers for new projects).
-- **Consequences:** The Cloudflare API token and account ID live in GitHub secrets. The CI check becomes a required status check in the ruleset. Staging stays behind Cloudflare Access.
+- **Context:** The site is static and runs on Cloudflare (staging and production). The repository is public, so Actions minutes and rulesets are free.
+- **Decision:** Serve the build as Cloudflare Workers static assets. GitHub Actions runs the PR checks and deploys `develop` to staging and `main` to production with Cloudflare's `cf` CLI ([Environments](workflow.md#environments)).
+- **Alternatives:** Cloudflare Workers Builds (Cloudflare's Git integration; PR checks would still need a second system); Cloudflare Pages (Cloudflare recommends Workers for new projects); Wrangler (Cloudflare recommends `cf` since its 1.0 and plans to deprecate Wrangler).
+- **Consequences:** CI installs a pinned `cf` version. Any Worker config goes in `cloudflare.config.ts`. The Cloudflare API token and account ID live in GitHub secrets. The CI check becomes a required status check in the ruleset. Staging stays behind Cloudflare Access.
 
 ## 2026-12-09 — Agents push, open PRs and merge only when asked
 
