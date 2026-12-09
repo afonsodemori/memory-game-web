@@ -19,7 +19,7 @@ How we work on this project. The reasons behind these rules are in [decisions.md
 ## Issues
 
 - **Title:** short and plain. **Body:** the accepted plan: Context, Approach, Files, Docs to update, Verification.
-- **Labels** by change type: `enhancement` (feature), `bug` (fix), `documentation` (docs); add `accessibility` when it applies. Use a milestone if one fits. Ask before creating labels or milestones.
+- **Labels** by change type: `enhancement` (feature), `bug` (fix), `documentation` (docs), `chore` (tooling, CI, maintenance); add `accessibility` when it applies. Use a milestone if one fits. Ask before creating labels or milestones.
 - While open, an Issue may be edited or commented on. Once closed, it is a frozen snapshot of the plan: never update it to reflect later changes; open a new Issue that references it. The living documentation is `docs/` ([Documentation](#documentation)).
 
 ## Branches

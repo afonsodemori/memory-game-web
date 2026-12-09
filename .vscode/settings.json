@@ -6,7 +6,8 @@
   },
   "files.autoSave": "onFocusChange",
   "files.associations": {
-    ".env.example": "dotenv"
+    ".env.example": "dotenv",
+    "*.css": "tailwindcss"
   },
   "[shellscript]": {
     "editor.defaultFormatter": "mkhl.shfmt"
