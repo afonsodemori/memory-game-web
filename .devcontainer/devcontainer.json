@@ -12,7 +12,6 @@
         "mkhl.shfmt",
         "redhat.vscode-yaml",
         "Anthropic.claude-code",
-        "dbaeumer.vscode-eslint",
         "bradlc.vscode-tailwindcss",
         "astro-build.astro-vscode"
       ]

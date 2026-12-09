@@ -2,7 +2,7 @@
   "name": "memory-game-web",
   "type": "module",
   "engines": {
-    "node": ">=22.23.4"
+    "node": ">=24"
   },
   "scripts": {
     "dev": "astro dev --host",
