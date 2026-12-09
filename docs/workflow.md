@@ -31,7 +31,7 @@ How we work on this project. The reasons behind these rules are in [decisions.md
 | `<type>/<issue>-<slug>` | Work. `<type>` is `feature`, `fix`, `chore`, `docs`, `refactor` or `test`, e.g. `feature/12-card-flip`. | `develop`    | `develop` |
 | `hotfix/<issue>-<slug>` | Urgent production fix.                                                                                  | `main`       | `main`    |
 
-A repository ruleset protects `main` and `develop`: changes land only through PRs that pass the `check` status check ([CI](../.github/workflows/ci.yml)), with no force-push and no deletion. Rebase-merge is disabled, and merged head branches are deleted automatically.
+A repository ruleset protects `main` and `develop`: changes land only through PRs that pass the `build` status check ([Pull requests](#pull-requests)), with no force-push and no deletion. Rebase-merge is disabled, and merged head branches are deleted automatically.
 
 ## Commits
 
@@ -42,7 +42,7 @@ A repository ruleset protects `main` and `develop`: changes land only through PR
 - **Title:** a Conventional Commit. A squash-merge uses the PR title and body as the commit on the target branch (repository setting).
 - **Body:** what and why, `Closes #N`, and how it was verified.
 - **Same PR:** the code, its tests, and every doc the change affects ([Documentation](#documentation)).
-- **Before opening:** every check in [AGENTS.md → Commands](../AGENTS.md#commands) passes. CI runs them again on every PR, as the `check` job.
+- **Before opening:** every check in [AGENTS.md → Commands](../AGENTS.md#commands) passes. The `build` job of the [CI workflow](../.github/workflows/ci.yml) runs them again on every PR, then a dry-run deploy.
 
 | PR                                                            | Merge method                         |
 | ------------------------------------------------------------- | ------------------------------------ |

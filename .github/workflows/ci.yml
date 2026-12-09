@@ -14,8 +14,9 @@ env:
   CF_SEND_TELEMETRY: 'false'
 
 jobs:
-  # Required status check: keep the job name `check`.
-  check:
+  # Required status check: keep the job name `build`.
+  # Runs every Check command (AGENTS.md#commands), then keeps dist/ for `deploy`.
+  build:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v6
@@ -36,7 +37,7 @@ jobs:
           path: dist/
 
   deploy:
-    needs: check
+    needs: build
     if: >-
       github.event_name != 'pull_request' &&
       (github.ref == 'refs/heads/develop' || github.ref == 'refs/heads/main')

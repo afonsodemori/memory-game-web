@@ -40,7 +40,7 @@ src/layouts/          Page layouts (Layout.astro imports the global stylesheet)
 src/styles/           global.css: Tailwind and daisyUI
 public/               Static files served as-is
 docs/                 Workflow, decisions, specs
-.github/workflows/    CI: checks every PR, deploys develop and main
+.github/workflows/    CI: checks and builds every PR, deploys develop and main
 cloudflare.config.ts  Worker config per environment (cf --mode staging|production)
 .devcontainer/        Development container
 .vscode/              Editor settings
