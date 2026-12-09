@@ -24,11 +24,11 @@ Run from the repository root.
 | `npm run dev -- --background` | Dev server at http://localhost:4321, in the background. Manage it with `npx astro dev status`, `npx astro dev logs`, `npx astro dev stop`. |       |
 | `npm run build`               | Static build to `dist/`.                                                                                                                   | ✓     |
 | `npm run preview`             | Serve `dist/` locally.                                                                                                                     |       |
-| `npm run check`               | Type-check with `astro check`. | ✓ |
-| `npm test`                    | Run the unit tests once (Vitest). | ✓ |
-| `npm run test:watch`          | Run the unit tests in watch mode. | |
-| `npm run format`              | Format every file with Prettier. | |
-| `npm run format:check`        | Check formatting without writing. | ✓ |
+| `npm run check`               | Type-check with `astro check`.                                                                                                             | ✓     |
+| `npm test`                    | Run the unit tests once (Vitest).                                                                                                          | ✓     |
+| `npm run test:watch`          | Run the unit tests in watch mode.                                                                                                          |       |
+| `npm run format`              | Format every file with Prettier.                                                                                                           |       |
+| `npm run format:check`        | Check formatting without writing.                                                                                                          | ✓     |
 
 Every command marked **Check** must pass before a PR ([Pull requests](docs/workflow.md#pull-requests)).
 
