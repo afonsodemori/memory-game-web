@@ -5,7 +5,7 @@ How we work on this project. The reasons behind these rules are in [decisions.md
 ## Roles
 
 - **Developer:** brings ideas, accepts plans, reviews and merges.
-- **Agent** (AI): may create branches, commit, edit docs, and edit or comment on open Issues.
+- **Agent** (AI): may create branches, commit, edit docs, open Issues for accepted plans, and edit or comment on open Issues.
 - Agents do the following **only when the developer asks**: push, open a PR, merge a PR, tag or publish a release, change Cloudflare infrastructure (`cf`).
 
 ## Flow
@@ -26,8 +26,8 @@ How we work on this project. The reasons behind these rules are in [decisions.md
 
 | Branch                  | Role                                                                                                    | Branches off | PRs into  |
 | ----------------------- | ------------------------------------------------------------------------------------------------------- | ------------ | --------- |
-| `main`                  | Production. Only builds from `main` deploy to production.                                               | —            | —         |
-| `develop`               | Integration and default branch. Deploys to staging.                                                     | —            | —         |
+| `main`                  | Production ([Environments](#environments)).                                                             | —            | —         |
+| `develop`               | Integration and default branch; staging ([Environments](#environments)).                                | —            | —         |
 | `<type>/<issue>-<slug>` | Work. `<type>` is `feature`, `fix`, `chore`, `docs`, `refactor` or `test`, e.g. `feature/12-card-flip`. | `develop`    | `develop` |
 | `hotfix/<issue>-<slug>` | Urgent production fix.                                                                                  | `main`       | `main`    |
 
