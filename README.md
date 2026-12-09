@@ -1,43 +1,18 @@
-# Astro Starter Kit: Minimal
+# Memory Game
 
-```sh
-npm create astro@latest -- --template minimal
-```
+A memory card game for the browser: flip the cards and find the pairs.
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+Where to play: [Environments](docs/workflow.md#environments).
 
-## 🚀 Project Structure
+## Development
 
-Inside of your Astro project, you'll see the following folders and files:
+Open the repository in VS Code and choose **Reopen in Container**. This needs the Dev Containers extension and Docker on your machine. Then:
 
-```text
-/
-├── public/
-├── src/
-│   └── pages/
-│       └── index.astro
-└── package.json
-```
+- Commands and project structure: [AGENTS.md](AGENTS.md#commands). It's written for AI agents but works for people too.
+- How we work (plans, branches, commits, pull requests, releases): [docs/workflow.md](docs/workflow.md).
+- Why things are the way they are: [docs/decisions.md](docs/decisions.md).
+- How each feature behaves: `docs/specs/`.
 
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
+## License
 
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
-
-Any static assets, like images, can be placed in the `public/` directory.
-
-## 🧞 Commands
-
-All commands are run from the root of the project, from a terminal:
-
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+[MIT](LICENSE)
