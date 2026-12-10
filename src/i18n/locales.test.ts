@@ -28,6 +28,9 @@ describe('splitLocale', () => {
   it('reads the locale prefix of a live locale', () => {
     expect(splitLocale('/')).toEqual({ code: 'en', path: '/' });
     expect(splitLocale('/about/')).toEqual({ code: 'en', path: '/about/' });
+    expect(splitLocale('/es/')).toEqual({ code: 'es', path: '/' });
+    expect(splitLocale('/es')).toEqual({ code: 'es', path: '/' });
+    expect(splitLocale('/es/og-image.png')).toEqual({ code: 'es', path: '/og-image.png' });
   });
 
   it('leaves paths that start with an unknown code alone', () => {

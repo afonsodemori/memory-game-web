@@ -16,6 +16,7 @@ export interface Locale {
 
 export const LOCALES = [
   { code: 'en', tag: 'en-US', name: 'English', ogFont: 'Space Grotesk' },
+  { code: 'es', tag: 'es-ES', name: 'Español', ogFont: 'Space Grotesk' },
 ] as const satisfies readonly Locale[];
 
 export type LocaleCode = (typeof LOCALES)[number]['code'];
