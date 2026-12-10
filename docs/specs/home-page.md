@@ -1,10 +1,9 @@
 # Home page
 
-The page at `/` ([index.astro](../../src/pages/index.astro)) is a branded placeholder, with no game and no JavaScript.
+The page at `/` ([index.astro](../../src/pages/index.astro)) fills the window height in one column: header, `main`, footer. Only `main` grows; the page itself doesn't scroll.
 
-- Full-height background: a top-to-bottom gradient from navy 900 to navy ([colors](branding.md#colors)). Navy also fills the area shown when the page is overscrolled.
-- Centered in a column:
-  - The [logo for dark backgrounds](branding.md#files), inlined as the `h1`, up to 36 rem wide. Its accessible name is "Memory Game".
-  - The tagline "A memory card game for the browser: flip the cards and find the pairs." in indigo 100.
-  - A "Coming soon" label: an orange 500 pill with navy text.
-- Title "Memory Game", and the tagline as the meta description ([Layout.astro](../../src/layouts/Layout.astro)).
+- **Theme:** follows the browser's light or dark preference ([theme](branding.md#theme)).
+- **Header** ([Header.astro](../../src/components/Header.astro)), centered on `base-200`: the [favicon](branding.md#files) at 32 px, hidden from assistive technology, and the name as the `h1` in [Space Grotesk Bold](branding.md#type), 24 px: "Memory" in the text color, "Game" in orange 600, or orange 500 on dark.
+- **Main:** fills the height between header and footer.
+- **Footer** ([Footer.astro](../../src/components/Footer.astro)), centered on `base-200`, small text: "© {year} Afonso de Mori · Contact". The year is the build's. "Afonso de Mori" links to https://afonso.dev and "Contact" to https://afonso.dev/contact.
+- Title "Memory Game", and the meta description "A memory card game for the browser: flip the cards and find the pairs." ([Layout.astro](../../src/layouts/Layout.astro)).

@@ -40,6 +40,7 @@ Every command marked **Check** must pass before a PR ([Pull requests](docs/workf
 
 ```text
 src/pages/            Routes; each file is a page (index.astro → /)
+src/components/       Astro components, with their client-side scripts
 src/layouts/          Page layouts (Layout.astro imports the global stylesheet)
 src/styles/           global.css: Tailwind and daisyUI
 src/assets/brand/     Logo and app icon sources (docs/specs/branding.md)
