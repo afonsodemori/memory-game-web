@@ -1,0 +1,103 @@
+{
+  "app.name": {
+    "message": "Memory Game",
+    "description": "The game's name: page title, header, social image, installed app. A plain description of the game, not a brand."
+  },
+  "app.nameAccent": {
+    "message": "Game",
+    "description": "Optional. The part of app.name shown in orange; it must appear in app.name exactly as written. Leave it out for a one-color name."
+  },
+  "app.shortName": {
+    "message": "Memory Game",
+    "description": "The name under the icon of the installed app. At most 12 characters."
+  },
+  "app.description": {
+    "message": "A memory card game for the browser: flip the cards and find the pairs.",
+    "description": "Search results and link previews."
+  },
+  "footer.contact": {
+    "message": "Contact",
+    "description": "Footer link to the author's contact page."
+  },
+  "language.label": {
+    "message": "Language",
+    "description": "Accessible name of the language menu in the footer."
+  },
+  "game.category": {
+    "message": "Category",
+    "description": "Label of the select that picks the card set (animals, flags…)."
+  },
+  "game.difficulty": {
+    "message": "Difficulty",
+    "description": "Label of the select that picks the grid size."
+  },
+  "game.loadingOption": {
+    "message": "Loading…",
+    "description": "The category select's only option while the categories load."
+  },
+  "difficulty.easy": { "message": "Easy" },
+  "difficulty.medium": { "message": "Medium" },
+  "difficulty.hard": { "message": "Hard" },
+  "difficulty.expert": { "message": "Expert" },
+  "difficulty.insane": { "message": "Insane", "description": "The hardest level: 48 cards." },
+  "difficulty.option": {
+    "message": "{name} ({columns}×{rows})",
+    "description": "An option of the difficulty select. name: a difficulty (Easy…); columns × rows: the grid size, e.g. 3×4."
+  },
+  "game.restart": {
+    "message": "Restart",
+    "description": "Button: deal a new game with the same settings."
+  },
+  "game.moves": {
+    "message": "Moves",
+    "description": "Label shown before the number of turns played."
+  },
+  "game.time": {
+    "message": "Time",
+    "description": "Label shown before the elapsed time (m:ss)."
+  },
+  "game.loading": {
+    "message": "Loading cards…",
+    "description": "Read by screen readers while the cards load."
+  },
+  "game.loadError": { "message": "Couldn't load the cards." },
+  "game.retry": { "message": "Retry", "description": "Button: try loading the cards again." },
+  "game.cards": {
+    "message": "Cards",
+    "description": "Accessible name of the board."
+  },
+  "game.cardDown": {
+    "message": "Card {number, number}",
+    "description": "Accessible name of a face-down card. number: its position on the board."
+  },
+  "game.cardUp": {
+    "message": "Card {number, number}, {name}",
+    "description": "Accessible name of a face-up card. name: what the card shows (an English name, e.g. Polar Bear)."
+  },
+  "game.cardMatched": {
+    "message": "Card {number, number}, {name}, matched",
+    "description": "Accessible name of a card whose pair was found."
+  },
+  "game.announceFlip": {
+    "message": "{name}.",
+    "description": "Read by screen readers when the first card of a turn turns up. name: what it shows."
+  },
+  "game.announceMatch": {
+    "message": "Match: {name}.",
+    "description": "Read by screen readers when the second card matches the first."
+  },
+  "game.announceMismatch": {
+    "message": "No match: {first} and {second}.",
+    "description": "Read by screen readers when the second card doesn't match. first, second: what the two cards show."
+  },
+  "game.winTitle": {
+    "message": "All pairs found!",
+    "description": "Title of the dialog shown when the game is won."
+  },
+  "game.winSummary": {
+    "message": "{moves, plural, one {# move} other {# moves}} in {time}.",
+    "description": "Text of the win dialog. moves: turns played; time: the elapsed time as m:ss, e.g. 1:23."
+  },
+  "game.playAgain": { "message": "Play again", "description": "Button in the win dialog: deal a new game." },
+  "game.close": { "message": "Close", "description": "Button in the win dialog." }
+}

@@ -1,10 +1,20 @@
 ---
-// Mark and name (docs/specs/branding.md#files): below 64 px the mark is favicon.svg, and the name is HTML text.
+// Mark and name (docs/specs/branding.md#files): below 64 px the mark is favicon.svg, and the name is HTML text
+// in the page's language, with its accent part in orange (app.nameAccent).
+import { getTranslator } from '../i18n/messages';
+import { splitName } from '../i18n/translate';
+
+interface Props {
+  locale: string;
+}
+
+const t = getTranslator(Astro.props.locale);
+const name = splitName(t('app.name'), t('app.nameAccent'));
 ---
 
 <header class="flex items-center justify-center gap-3 bg-base-200 px-4 py-3">
   <img src="/favicon.svg" alt="" width="32" height="32" class="size-8" />
   <h1 class="font-brand text-2xl font-bold tracking-[-0.02em]">
-    Memory <span class="text-orange-600 dark:text-orange-500">Game</span>
+    {name.before}{name.accent && <span class="text-orange-600 dark:text-orange-500">{name.accent}</span>}{name.after}
   </h1>
 </header>

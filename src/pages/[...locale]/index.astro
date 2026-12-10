@@ -1,0 +1,20 @@
+---
+import Footer from '../../components/Footer.astro';
+import Game from '../../components/Game.astro';
+import Header from '../../components/Header.astro';
+import { localePaths } from '../../i18n/locales';
+import Layout from '../../layouts/Layout.astro';
+
+// One page per live locale: English at /, the others at /<code>/ (docs/specs/i18n.md).
+export const getStaticPaths = localePaths;
+
+const { locale } = Astro.props;
+---
+
+<Layout locale={locale}>
+  <div class="flex h-dvh flex-col">
+    <Header locale={locale} />
+    <main class="flex min-h-0 flex-1 flex-col"><Game locale={locale} /></main>
+    <Footer locale={locale} />
+  </div>
+</Layout>

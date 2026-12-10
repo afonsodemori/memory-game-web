@@ -1,65 +1,76 @@
 ---
 // The game (docs/specs/game.md): toolbar, board, and the script that runs them.
+// The script's text comes from the page's messages, embedded as JSON (docs/translation.md).
 import { CARD_BACK_ON_DARK_URL, CARD_BACK_URL } from '../game/cards';
 import { DEFAULT_DIFFICULTY_ID, DIFFICULTIES } from '../game/difficulty';
+import { getTranslator, messagesFor, scriptJson } from '../i18n/messages';
+
+interface Props {
+  locale: string;
+}
+
+const { locale } = Astro.props;
+const t = getTranslator(locale);
 ---
 
 <div data-game class="flex min-h-0 flex-1 flex-col gap-3 p-3">
   <div class="flex flex-wrap items-center justify-center gap-2">
     <label class="select w-auto select-sm">
-      <span class="label">Category</span>
+      <span class="label">{t('game.category')}</span>
       <select data-category disabled>
-        <option>Loading…</option>
+        <option>{t('game.loadingOption')}</option>
       </select>
     </label>
     <label class="select w-auto select-sm">
-      <span class="label">Difficulty</span>
+      <span class="label">{t('game.difficulty')}</span>
       <select data-difficulty disabled>
         {
           DIFFICULTIES.map((d) => (
             <option value={d.id} selected={d.id === DEFAULT_DIFFICULTY_ID}>
-              {d.name} ({d.short}×{d.long})
+              {t('difficulty.option', { name: t(`difficulty.${d.id}`), columns: d.short, rows: d.long })}
             </option>
           ))
         }
       </select>
     </label>
-    <button data-restart type="button" disabled class="btn btn-sm">Restart</button>
+    <button data-restart type="button" disabled class="btn btn-sm">{t('game.restart')}</button>
     <p class="flex gap-4 px-2 text-sm tabular-nums">
-      <span>Moves <strong data-moves>0</strong></span>
-      <span>Time <strong data-time>0:00</strong></span>
+      <span>{t('game.moves')} <strong data-moves>0</strong></span>
+      <span>{t('game.time')} <strong data-time>0:00</strong></span>
     </p>
   </div>
 
   <div data-board class="board relative min-h-0 flex-1">
     <div data-loading role="status" class="absolute inset-0 grid place-items-center">
       <span class="loading loading-lg loading-spinner text-primary" aria-hidden="true"></span>
-      <span class="sr-only">Loading cards…</span>
+      <span class="sr-only">{t('game.loading')}</span>
     </div>
     <div data-error hidden class="absolute inset-0 grid place-items-center p-4">
       <div role="alert" class="alert alert-error">
-        <span>Couldn't load the cards.</span>
-        <button data-retry type="button" class="btn btn-sm">Retry</button>
+        <span>{t('game.loadError')}</span>
+        <button data-retry type="button" class="btn btn-sm">{t('game.retry')}</button>
       </div>
     </div>
-    <div data-grid role="group" aria-label="Cards" class="board-grid"></div>
+    <div data-grid role="group" aria-label={t('game.cards')} class="board-grid"></div>
   </div>
 
   <p data-announcer aria-live="polite" class="sr-only"></p>
 
   <dialog data-win class="modal" aria-labelledby="win-title" aria-describedby="win-summary">
     <div class="modal-box text-center">
-      <h2 id="win-title" class="text-2xl font-bold">All pairs found!</h2>
+      <h2 id="win-title" class="text-2xl font-bold">{t('game.winTitle')}</h2>
       <p id="win-summary" class="mt-2 tabular-nums"></p>
       <form method="dialog" class="modal-action justify-center">
-        <button data-play-again type="button" autofocus class="btn btn-primary">Play again</button>
-        <button class="btn">Close</button>
+        <button data-play-again type="button" autofocus class="btn btn-primary">{t('game.playAgain')}</button>
+        <button class="btn">{t('game.close')}</button>
       </form>
     </div>
     <form method="dialog" class="modal-backdrop">
-      <button tabindex="-1">Close</button>
+      <button tabindex="-1">{t('game.close')}</button>
     </form>
   </dialog>
+
+  <script type="application/json" data-messages set:html={scriptJson(messagesFor(locale, ['game.']))} />
 
   <!-- A card turns over in 3D: the back faces the player when face down, the face (rotated half a turn) when up.
        The corner radius matches the card backs' (20 of 92). Cards of the current turn get a ring. -->
@@ -125,6 +136,7 @@ import { DEFAULT_DIFFICULTY_ID, DIFFICULTIES } from '../game/difficulty';
   import { DIFFICULTIES, fits, gridShape, isPlayable, pairs, type Difficulty } from '../game/difficulty';
   import { flip, hasMismatch, hideMismatch, isWon, newGame, type Game } from '../game/game';
   import { formatTime } from '../game/time';
+  import { createTranslator } from '../i18n/translate';
 
   /** How long a mismatch stays on show before turning back. */
   const MISMATCH_MS = 1000;
@@ -145,6 +157,10 @@ import { DEFAULT_DIFFICULTY_ID, DIFFICULTIES } from '../game/difficulty';
   const restartButton = find<HTMLButtonElement>('[data-restart]');
   const winDialog = find<HTMLDialogElement>('[data-win]');
   const winSummary = find<HTMLElement>('#win-summary');
+
+  const tag = document.documentElement.lang;
+  const t = createTranslator(tag, JSON.parse(find<HTMLScriptElement>('[data-messages]').textContent!));
+  const formatNumber = new Intl.NumberFormat(tag).format;
 
   let categories: Category[] = [];
   let game: Game | null = null;
@@ -257,7 +273,7 @@ import { DEFAULT_DIFFICULTY_ID, DIFFICULTIES } from '../game/difficulty';
   function createCard(index: number): HTMLButtonElement {
     const button = cardTemplate.content.firstElementChild!.cloneNode(true) as HTMLButtonElement;
     button.dataset.index = String(index);
-    button.setAttribute('aria-label', `Card ${index + 1}`);
+    button.setAttribute('aria-label', t('game.cardDown', { number: index + 1 }));
     return button;
   }
 
@@ -309,7 +325,7 @@ import { DEFAULT_DIFFICULTY_ID, DIFFICULTIES } from '../game/difficulty';
 
   /** Brings the move count and every card on the board in line with the game state. */
   function render() {
-    movesText.textContent = String(game?.moves ?? 0);
+    movesText.textContent = formatNumber(game?.moves ?? 0);
     if (!game) return;
     for (const button of grid.querySelectorAll<HTMLElement>('[data-index]')) {
       const index = Number(button.dataset.index);
@@ -317,12 +333,8 @@ import { DEFAULT_DIFFICULTY_ID, DIFFICULTIES } from '../game/difficulty';
       const name = labelFromSlug(face);
       button.dataset.state = state;
       button.toggleAttribute('data-current', game.open.includes(index));
-      button.setAttribute(
-        'aria-label',
-        { down: `Card ${index + 1}`, up: `Card ${index + 1}, ${name}`, matched: `Card ${index + 1}, ${name}, matched` }[
-          state
-        ],
-      );
+      const label = { down: 'game.cardDown', up: 'game.cardUp', matched: 'game.cardMatched' } as const;
+      button.setAttribute('aria-label', t(label[state], { number: index + 1, name }));
       if (state === 'matched') button.setAttribute('aria-disabled', 'true');
       else button.removeAttribute('aria-disabled');
       // The face is added when the card first turns up; the preloaded image shows at once.
@@ -333,7 +345,7 @@ import { DEFAULT_DIFFICULTY_ID, DIFFICULTIES } from '../game/difficulty';
 
   /** Opens the win screen. It is named and described by its text, so screen readers read the summary on open. */
   function showWin() {
-    winSummary.textContent = `${game!.moves} moves in ${formatTime(elapsed())}.`;
+    winSummary.textContent = t('game.winSummary', { moves: game!.moves, time: formatTime(elapsed()) });
     winDialog.showModal();
   }
 
@@ -341,9 +353,10 @@ import { DEFAULT_DIFFICULTY_ID, DIFFICULTIES } from '../game/difficulty';
   function announce(index: number) {
     if (!game) return;
     const name = (i: number) => labelFromSlug(game!.cards[i]!.face);
-    if (game.cards[index]!.state === 'matched') announcer.textContent = `Match: ${name(index)}.`;
-    else if (hasMismatch(game)) announcer.textContent = `No match: ${name(game.open[0]!)} and ${name(index)}.`;
-    else announcer.textContent = `${name(index)}.`;
+    if (game.cards[index]!.state === 'matched') announcer.textContent = t('game.announceMatch', { name: name(index) });
+    else if (hasMismatch(game)) {
+      announcer.textContent = t('game.announceMismatch', { first: name(game.open[0]!), second: name(index) });
+    } else announcer.textContent = t('game.announceFlip', { name: name(index) });
   }
 
   /** Loads and decodes images, so cards show at once when dealt and flipped. */

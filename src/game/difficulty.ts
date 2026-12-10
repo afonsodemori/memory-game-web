@@ -1,23 +1,27 @@
 import type { Category } from './cards';
 
-/** A grid size. Grids are stored by their short and long sides, so they can be laid out either way. */
+export type DifficultyId = 'easy' | 'medium' | 'hard' | 'expert' | 'insane';
+
+/**
+ * A grid size. Grids are stored by their short and long sides, so they can be laid out either way.
+ * Names are messages (`difficulty.<id>`, docs/translation.md).
+ */
 export interface Difficulty {
-  id: string;
-  name: string;
+  id: DifficultyId;
   short: number;
   long: number;
 }
 
 /** From easiest to hardest. */
 export const DIFFICULTIES: readonly Difficulty[] = [
-  { id: 'easy', name: 'Easy', short: 3, long: 4 },
-  { id: 'medium', name: 'Medium', short: 4, long: 4 },
-  { id: 'hard', name: 'Hard', short: 4, long: 6 },
-  { id: 'expert', name: 'Expert', short: 6, long: 6 },
-  { id: 'insane', name: 'Insane', short: 6, long: 8 },
+  { id: 'easy', short: 3, long: 4 },
+  { id: 'medium', short: 4, long: 4 },
+  { id: 'hard', short: 4, long: 6 },
+  { id: 'expert', short: 6, long: 6 },
+  { id: 'insane', short: 6, long: 8 },
 ];
 
-export const DEFAULT_DIFFICULTY_ID = 'medium';
+export const DEFAULT_DIFFICULTY_ID: DifficultyId = 'medium';
 
 export function pairs(difficulty: Difficulty): number {
   return (difficulty.short * difficulty.long) / 2;

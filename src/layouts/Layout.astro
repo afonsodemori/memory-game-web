@@ -1,45 +1,81 @@
 ---
 import { Font } from 'astro:assets';
+import { getTranslator } from '../i18n/messages';
+import {
+  DEFAULT_LOCALE,
+  getLocale,
+  hreflang,
+  LOCALE_STORAGE_KEY,
+  LOCALES,
+  localeUrl,
+  ogLocale,
+  splitLocale,
+} from '../i18n/locales';
+import { redirectScript } from '../i18n/negotiate';
 import '../styles/global.css';
 
 interface Props {
+  /** Locale code of the page (docs/specs/i18n.md). */
+  locale: string;
   title?: string;
   description?: string;
 }
 
-const {
-  title = 'Memory Game',
-  description = 'A memory card game for the browser: flip the cards and find the pairs.',
-} = Astro.props;
+const t = getTranslator(Astro.props.locale);
+const { locale: code, title = t('app.name'), description = t('app.description') } = Astro.props;
+const locale = getLocale(code);
+const { path } = splitLocale(Astro.url.pathname);
 
-const url = new URL(Astro.url.pathname, Astro.site);
-const image = new URL('/og-image.png', Astro.site);
+const absolute = (pathname: string) => new URL(pathname, Astro.site);
+const image = absolute(localeUrl(code, '/og-image.png'));
+// The English home picks the visitor's language before it paints (docs/specs/i18n.md#language-choice).
+const redirect = code === DEFAULT_LOCALE && path === '/' && LOCALES.length > 1;
 ---
 
-<html lang="en">
+<html lang={locale.tag}>
   <head>
     <meta charset="utf-8" />
+    {
+      redirect && (
+        <script
+          is:inline
+          set:html={redirectScript(
+            LOCALES.map(({ code, tag }) => ({ code, tag })),
+            DEFAULT_LOCALE,
+            LOCALE_STORAGE_KEY,
+          )}
+        />
+      )
+    }
     <!-- sizes="32x32" stops Chrome from picking the ICO over the SVG -->
     <link rel="icon" href="/favicon.ico" sizes="32x32" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="manifest" href={localeUrl(code, '/manifest.webmanifest')} />
     <meta name="theme-color" content="#1E1B4B" />
     <meta name="description" content={description} />
     <meta name="viewport" content="width=device-width" />
     <meta name="generator" content={Astro.generator} />
     <title>{title}</title>
     <Font cssVariable="--font-space-grotesk" preload />
+    {LOCALES.map((l) => <link rel="alternate" hreflang={hreflang(l)} href={absolute(localeUrl(l.code, path))} />)}
+    <link rel="alternate" hreflang="x-default" href={absolute(path)} />
     <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="Memory Game" />
+    <meta property="og:site_name" content={t('app.name')} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <meta property="og:url" content={url} />
+    <meta property="og:url" content={absolute(localeUrl(code, path))} />
+    <meta property="og:locale" content={ogLocale(locale.tag)} />
+    {
+      LOCALES.filter((l) => l.code !== code).map((l) => (
+        <meta property="og:locale:alternate" content={ogLocale(l.tag)} />
+      ))
+    }
     <meta property="og:image" content={image} />
     <meta property="og:image:type" content="image/png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Memory Game logo" />
+    <meta property="og:image:alt" content={t('app.name')} />
     <!-- X reads title, description and image from the Open Graph tags. -->
     <meta name="twitter:card" content="summary_large_image" />
   </head>

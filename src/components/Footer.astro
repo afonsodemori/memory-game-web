@@ -1,12 +1,22 @@
 ---
+import { getTranslator } from '../i18n/messages';
+import LanguageMenu from './LanguageMenu.astro';
+
+interface Props {
+  locale: string;
+}
+
+const { locale } = Astro.props;
+const t = getTranslator(locale);
 // The build year: the site redeploys often enough for it to stay current.
 const year = new Date().getFullYear();
 ---
 
 <!-- Gaps, not spaces, separate the parts: the formatter and Astro's HTML compression move whitespace. -->
-<footer class="flex flex-wrap justify-center gap-x-1.5 bg-base-200 px-4 py-3 text-sm">
+<footer class="flex flex-wrap items-center justify-center gap-x-1.5 bg-base-200 px-4 py-3 text-sm">
   <span>© {year}</span>
   <a href="https://afonso.dev" class="link link-hover">Afonso de Mori</a>
   <span aria-hidden="true">·</span>
-  <a href="https://afonso.dev/contact" class="link link-hover">Contact</a>
+  <a href="https://afonso.dev/contact" class="link link-hover">{t('footer.contact')}</a>
+  <LanguageMenu locale={locale} />
 </footer>
