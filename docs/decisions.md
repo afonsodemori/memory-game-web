@@ -37,12 +37,20 @@ Short log of decisions and why. Newest first. How to add or supersede an entry: 
 - **Alternatives:** CalVer tags (no bump decisions, but the version says nothing about the change); no tags (nothing names a deploy).
 - **Consequences:** Conventional Commit types decide the bump. No extra tooling.
 
+## 2026-12-10 — Deploy any branch to staging on a manual run
+
+- **Context:** Only `develop` and `main` deployed, so a work branch couldn't be checked on staging before merging (#12).
+- **Decision:** A manual CI run deploys `main` to production and any other branch to staging ([Environments](workflow.md#environments)). Pushes still deploy only `develop` and `main`.
+- **Alternatives:** Per-branch preview Workers (separate URLs, but more Cloudflare config and Access rules); keep staging for `develop` only.
+- **Consequences:** Staging may show a work branch instead of `develop` until the next deploy of `develop`. Tags don't deploy.
+
 ## 2026-12-09 — Deploy to Cloudflare Workers via GitHub Actions
 
 - **Context:** The site is static and runs on Cloudflare (staging and production). The repository is public, so Actions minutes and rulesets are free.
 - **Decision:** Serve the build as Cloudflare Workers static assets. GitHub Actions runs the PR checks and deploys `develop` to staging and `main` to production with Cloudflare's `cf` CLI ([Environments](workflow.md#environments)).
 - **Alternatives:** Cloudflare Workers Builds (Cloudflare's Git integration; PR checks would still need a second system); Cloudflare Pages (Cloudflare recommends Workers for new projects); Wrangler (Cloudflare recommends `cf` since its 1.0 and plans to deprecate Wrangler).
 - **Consequences:** CI installs a pinned `cf` version. Any Worker config goes in `cloudflare.config.ts`. The Cloudflare API token and account ID live in GitHub secrets. The CI check becomes a required status check in the ruleset. Staging stays behind Cloudflare Access.
+- _Superseded in part 2026-12-10 (#12): a manual run deploys any branch to staging._
 
 ## 2026-12-09 — Agents push, open PRs and merge only when asked
 
