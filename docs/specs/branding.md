@@ -15,32 +15,33 @@ The name, logo files, colors and type, and where each one goes.
 
 Four cards in a 2×2 grid: a matched pair face up on the diagonal (top left, bottom right), the other two face down. Face-up cards are orange and show a white ♦. Face-down cards are navy, or indigo on dark backgrounds, with a dashed inset border.
 
-In-game card backs use the same face-down design.
+In-game card backs use the same face-down design: `card-back.svg` and `card-back-on-dark.svg` on the card CDN ([game](game.md#cards)).
 
 ## Files
 
 Brand sources live in `src/assets/brand/`, for components to import. Files the browser or the OS requests by URL live in `public/`, served at the site root.
 
-| File                                                        | What                                    | Use                                                                                                                   |
-| ----------------------------------------------------------- | --------------------------------------- | --------------------------------------------------------------------------------------------------------------------- |
-| [logo.svg](../../src/assets/brand/logo.svg)                 | Mark and name                           | Light backgrounds, 32 px tall and up: README, social images.                                                          |
-| [logo-on-dark.svg](../../src/assets/brand/logo-on-dark.svg) | Mark and name                           | Dark backgrounds, same sizes.                                                                                         |
-| [mark.svg](../../src/assets/brand/mark.svg)                 | Cards only                              | Light backgrounds, 64 px and up.                                                                                      |
-| [mark-on-dark.svg](../../src/assets/brand/mark-on-dark.svg) | Cards only                              | Dark backgrounds, 64 px and up.                                                                                       |
-| [favicon.svg](../../public/favicon.svg)                     | Simplified mark                         | 16–48 px: browser tabs, bookmarks. Turns to the dark colors with the browser's dark mode.                             |
-| [favicon.ico](../../public/favicon.ico)                     | 16 and 32 px export of `favicon.svg`    | Browsers and tools that only read `/favicon.ico`. Light colors only.                                                  |
-| [app-icon.svg](../../src/assets/brand/app-icon.svg)         | Mark on a full-bleed navy tile          | Source of the app icons.                                                                                              |
-| [apple-touch-icon.png](../../public/apple-touch-icon.png)   | 180 px export of `app-icon.svg`, opaque | iOS home screen.                                                                                                      |
-| [icon-192.png](../../public/icon-192.png)                   | 192 px export of `app-icon.svg`, opaque | Web app manifest.                                                                                                     |
-| [icon-512.png](../../public/icon-512.png)                   | 512 px export of `app-icon.svg`, opaque | Web app manifest, also as the `maskable` icon.                                                                        |
-| [manifest.webmanifest](../../public/manifest.webmanifest)   | Web app manifest                        | Name, navy theme and background colors, and icons for installing the site as an app in its own window (`standalone`). |
+| File                                                        | What                                            | Use                                                                                                                   |
+| ----------------------------------------------------------- | ----------------------------------------------- | --------------------------------------------------------------------------------------------------------------------- |
+| [logo.svg](../../src/assets/brand/logo.svg)                 | Mark and name                                   | Light backgrounds, 32 px tall and up: README, social images.                                                          |
+| [logo-on-dark.svg](../../src/assets/brand/logo-on-dark.svg) | Mark and name                                   | Dark backgrounds, same sizes.                                                                                         |
+| [mark.svg](../../src/assets/brand/mark.svg)                 | Cards only                                      | Light backgrounds, 64 px and up.                                                                                      |
+| [mark-on-dark.svg](../../src/assets/brand/mark-on-dark.svg) | Cards only                                      | Dark backgrounds, 64 px and up.                                                                                       |
+| [favicon.svg](../../public/favicon.svg)                     | Simplified mark                                 | 16–48 px: browser tabs, bookmarks. Turns to the dark colors with the browser's dark mode.                             |
+| [favicon.ico](../../public/favicon.ico)                     | 16 and 32 px export of `favicon.svg`            | Browsers and tools that only read `/favicon.ico`. Light colors only.                                                  |
+| [app-icon.svg](../../src/assets/brand/app-icon.svg)         | Mark on a full-bleed navy tile                  | Source of the app icons.                                                                                              |
+| [apple-touch-icon.png](../../public/apple-touch-icon.png)   | 180 px export of `app-icon.svg`, opaque         | iOS home screen.                                                                                                      |
+| [icon-192.png](../../public/icon-192.png)                   | 192 px export of `app-icon.svg`, opaque         | Web app manifest.                                                                                                     |
+| [icon-512.png](../../public/icon-512.png)                   | 512 px export of `app-icon.svg`, opaque         | Web app manifest, also as the `maskable` icon.                                                                        |
+| [og-image.png](../../public/og-image.png)                   | 1200 × 630 export of `logo-on-dark.svg`, opaque | Link previews (Open Graph). The logo, 840 px wide, centered on the navy 900 → navy gradient.                          |
+| [manifest.webmanifest](../../public/manifest.webmanifest)   | Web app manifest                                | Name, navy theme and background colors, and icons for installing the site as an app in its own window (`standalone`). |
 
-- [Layout.astro](../../src/layouts/Layout.astro) links the favicons, `apple-touch-icon.png` and the manifest, and sets the browser theme color to navy. The ICO link has `sizes="32x32"`, so Chrome picks the SVG.
+- [Layout.astro](../../src/layouts/Layout.astro) links the favicons, `apple-touch-icon.png` and the manifest, and sets the browser theme color to navy. The ICO link has `sizes="32x32"`, so Chrome picks the SVG. It also sets the Open Graph and Twitter card tags: title and description from its props, and `og-image.png`, with absolute URLs built from `site` (production) in [astro.config.mjs](../../astro.config.mjs).
 - Below 64 px, use `favicon.svg` instead of the mark: the gradients and the dashed border blur.
 - In the site header, use the mark with the name as HTML text in [Space Grotesk Bold](#type), not `logo.svg`: real text stays sharp and follows the theme.
 - When the name is visible next to the mark, hide the mark from assistive technology (`aria-hidden="true"` or `alt=""`). Every SVG has the accessible name "Memory Game" for when it stands alone.
 - Each SVG's gradient ids start with its file name (`logo-face`), so several can be inlined on one page.
-- PNG and ICO files are exports, not sources: after changing `favicon.svg` or `app-icon.svg`, run `npm run icons` ([Commands](../../AGENTS.md#commands)) and commit the results.
+- PNG and ICO files are exports, not sources: after changing `favicon.svg`, `app-icon.svg` or `logo-on-dark.svg`, run `npm run icons` ([Commands](../../AGENTS.md#commands)) and commit the results.
 
 ## Geometry
 
@@ -85,7 +86,7 @@ Contrast (WCAG 2): orange 600 and white are 3.56:1, and navy on orange 600 is 4.
 
 ## Theme
 
-Brand colors in daisyUI theme roles. Roles not listed keep daisyUI's defaults. The dark `base-200` and `base-300` are darker navy shades with no Tailwind name. [global.css](../../src/styles/global.css) loads daisyUI's default themes, not these roles.
+Brand colors in daisyUI theme roles. Roles not listed keep daisyUI's defaults. The dark `base-200` and `base-300` are darker navy shades with no Tailwind name. [global.css](../../src/styles/global.css) applies these roles to daisyUI's `light` theme (the default) and `dark` theme (used when the browser prefers dark), and loads no other themes.
 
 | Role              | Light                | Dark                 |
 | ----------------- | -------------------- | -------------------- |
@@ -103,4 +104,5 @@ The `-on-dark` files and the dark-mode favicon are made for dark theme backgroun
 ## Type
 
 - **Name:** Space Grotesk Bold (700), letter spacing −0.02 em. The logo SVGs hold it as outlines, so they need no font. Space Grotesk is under the SIL Open Font License.
+- The site loads Space Grotesk Bold (latin only) with Astro's Fonts API in [astro.config.mjs](../../astro.config.mjs), self-hosted, and [Layout.astro](../../src/layouts/Layout.astro) preloads it. Set it with the `font-brand` class.
 - **UI:** the default system font stack.

@@ -2,6 +2,20 @@
 
 Short log of decisions and why. Newest first. How to add or supersede an entry: [workflow.md](workflow.md#decisions-log).
 
+## 2026-12-10 — Load Space Grotesk with Astro's Fonts API
+
+- **Context:** The site header shows the brand name as HTML text in Space Grotesk Bold ([branding](specs/branding.md#type)), and no web font was loaded (#18).
+- **Decision:** Astro's built-in Fonts API with its Google provider: weight 700, normal style, latin subset. Astro downloads the files at build time, serves them from the site, preloads them, and generates a metric-matched fallback. Tailwind's `font-brand` class points at its CSS variable.
+- **Alternatives:** A committed woff2 with the API's local provider (no network at build time, but a binary to update by hand); `@fontsource/space-grotesk` (a dependency for one weight); a Google Fonts `<link>` (a third-party request on every visit).
+- **Consequences:** No new dependency, and no request to Google from visitors. Builds need network access to Google Fonts, which CI and the devcontainer have.
+
+## 2026-12-10 — Load the cards from the CDN at runtime
+
+- **Context:** Card images live on `cdn.memory-game.afonso.dev`, listed by category in `cards/all.json`. Categories and cards change independently of the site (#18).
+- **Decision:** The browser fetches `all.json` when the page loads, and preloads each deal's images before it can be played. The build holds no card data.
+- **Alternatives:** Fetch `all.json` at build time and embed it (no CORS and no loading state for the list, but new cards wait for a deploy, and every build depends on the CDN); card images in this repository (heavy, and new cards still need a deploy).
+- **Consequences:** New cards and categories show up without a deploy. The page needs loading and error states. The CDN's CORS list, kept in the CDN's configuration and not in this repository, must include every origin that serves the page: production, staging, and `localhost` and `127.0.0.1` on ports 4321 and 4322 for local work.
+
 ## 2026-12-10 — Export icons with a sharp script
 
 - **Context:** The favicon ICO and the app icon PNGs in `public/` are exports of SVG sources ([branding](specs/branding.md#files)). Exporting them by hand is easy to forget and hard to repeat.
@@ -37,12 +51,20 @@ Short log of decisions and why. Newest first. How to add or supersede an entry: 
 - **Alternatives:** CalVer tags (no bump decisions, but the version says nothing about the change); no tags (nothing names a deploy).
 - **Consequences:** Conventional Commit types decide the bump. No extra tooling.
 
+## 2026-12-10 — Deploy any branch to staging on a manual run
+
+- **Context:** Only `develop` and `main` deployed, so a work branch couldn't be checked on staging before merging (#12).
+- **Decision:** A manual CI run deploys `main` to production and any other branch to staging ([Environments](workflow.md#environments)). Pushes still deploy only `develop` and `main`.
+- **Alternatives:** Per-branch preview Workers (separate URLs, but more Cloudflare config and Access rules); keep staging for `develop` only.
+- **Consequences:** Staging may show a work branch instead of `develop` until the next deploy of `develop`. Tags don't deploy.
+
 ## 2026-12-09 — Deploy to Cloudflare Workers via GitHub Actions
 
 - **Context:** The site is static and runs on Cloudflare (staging and production). The repository is public, so Actions minutes and rulesets are free.
 - **Decision:** Serve the build as Cloudflare Workers static assets. GitHub Actions runs the PR checks and deploys `develop` to staging and `main` to production with Cloudflare's `cf` CLI ([Environments](workflow.md#environments)).
 - **Alternatives:** Cloudflare Workers Builds (Cloudflare's Git integration; PR checks would still need a second system); Cloudflare Pages (Cloudflare recommends Workers for new projects); Wrangler (Cloudflare recommends `cf` since its 1.0 and plans to deprecate Wrangler).
 - **Consequences:** CI installs a pinned `cf` version. Any Worker config goes in `cloudflare.config.ts`. The Cloudflare API token and account ID live in GitHub secrets. The CI check becomes a required status check in the ruleset. Staging stays behind Cloudflare Access.
+- _Superseded in part 2026-12-10 (#12): a manual run deploys any branch to staging._
 
 ## 2026-12-09 — Agents push, open PRs and merge only when asked
 

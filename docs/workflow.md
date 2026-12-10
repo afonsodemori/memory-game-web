@@ -69,12 +69,12 @@ A release is a [SemVer](https://semver.org/) tag `vX.Y.Z` on `main` with a GitHu
 
 ## Environments
 
-| Environment | URL                                    | Deploys from | Access                  |
-| ----------- | -------------------------------------- | ------------ | ----------------------- |
-| Staging     | https://memory-game.staging.afonso.dev | `develop`    | Cloudflare Access login |
-| Production  | https://memory-game.afonso.dev         | `main`       | Public                  |
+| Environment | URL                                    | Deploys from                          | Access                  |
+| ----------- | -------------------------------------- | ------------------------------------- | ----------------------- |
+| Staging     | https://memory-game.staging.afonso.dev | `develop`, or any branch run manually | Cloudflare Access login |
+| Production  | https://memory-game.afonso.dev         | `main`                                | Public                  |
 
-The [CI workflow](../.github/workflows/ci.yml) deploys with `cf` on every push to `develop` or `main` ([why](decisions.md#2026-12-09--deploy-to-cloudflare-workers-via-github-actions)). To redeploy, run the workflow manually on that branch (**Actions → CI → Run workflow**). Agents can't pass Cloudflare Access; they verify against a local build ([Commands](../AGENTS.md#commands)).
+The [CI workflow](../.github/workflows/ci.yml) deploys with `cf` on every push to `develop` or `main` ([why](decisions.md#2026-12-09--deploy-to-cloudflare-workers-via-github-actions)). To redeploy, or to preview another branch on staging, run the workflow manually on that branch (**Actions → CI → Run workflow**): `main` deploys to production, any other branch to staging, where it stays until the next deploy of `develop` (#12). Agents can't pass Cloudflare Access; they verify against a local build ([Commands](../AGENTS.md#commands)).
 
 ## Documentation
 
