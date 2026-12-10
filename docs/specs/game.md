@@ -18,7 +18,7 @@ Names come from slugs: words split on `-` or `_`, each capitalized, without the 
 
 ## Category and difficulty
 
-A toolbar above the board holds two selects. Both are disabled until the catalog loads. Changing either deals a new game at once.
+A toolbar above the board holds two selects and a Restart button, all disabled until the catalog loads. Changing a select deals a new game at once, with no confirmation, even mid-game.
 
 - **Category:** every category with enough cards for Easy, in catalog order. The first one is selected on load.
 - **Difficulty:** Medium on load. A difficulty that needs more pairs than the category has cards is disabled; if the selected one becomes disabled, the largest that fits is selected.
@@ -54,15 +54,20 @@ The board shows a spinner while the catalog and the deal's images (card backs in
 
 ## Moves and time
 
-The toolbar shows "Moves" and "Time" after the selects (on their own line where the selects fill the width).
+The toolbar shows "Moves" and "Time" after Restart (on their own line where the toolbar is too narrow).
 
 - **Moves:** one per turn, counted when its second card turns up.
 - **Time:** `m:ss`, minutes not rolling over into hours. It starts at the deal's first flip, stops when the last pair is matched, and keeps running while the tab is hidden.
 - A new deal resets both to 0 and 0:00.
 
+## Win and restart
+
+- When the last pair is matched, a modal dialog opens: "All pairs found!" and "12 moves in 1:23.", with "Play again" (focused) and "Close". Close, Escape or a click outside the dialog closes it, leaving the finished board.
+- **Play again** and the toolbar's **Restart** deal a new game with the same category and difficulty, with no confirmation, even mid-game.
+
 ## Accessibility
 
 - Each card is a button, in reading order inside a group labelled "Cards", playable with Tab and Enter or Space. Its label says what is visible: "Card 3", "Card 3, Bee", or "Card 3, Bee, matched". Matched cards are `aria-disabled`, so they stay focusable and focus doesn't jump.
-- A polite live region announces each flip: "Bee." for the first card of a turn, then "Match: Bee." or "No match: Bee and Fox.".
+- A polite live region announces each flip: "Bee." for the first card of a turn, then "Match: Bee." or "No match: Bee and Fox.". The win dialog is named by its title and described by its summary, so screen readers read both when it opens.
 - Keyboard focus shows a primary outline.
 - With reduced motion, cards turn over without the flip animation.
