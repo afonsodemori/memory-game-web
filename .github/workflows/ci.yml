@@ -38,9 +38,9 @@ jobs:
 
   deploy:
     needs: build
-    if: >-
-      github.event_name != 'pull_request' &&
-      (github.ref == 'refs/heads/develop' || github.ref == 'refs/heads/main')
+    # main deploys to production; any other branch to staging. Pushes trigger only
+    # on develop and main, so other branches deploy only from a manual run (#12).
+    if: github.event_name != 'pull_request' && startsWith(github.ref, 'refs/heads/')
     runs-on: ubuntu-latest
     environment: ${{ github.ref == 'refs/heads/main' && 'production' || 'staging' }}
     concurrency:
