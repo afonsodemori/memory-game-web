@@ -1,0 +1,106 @@
+# Branding
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../../src/assets/brand/logo-on-dark.svg">
+  <img src="../../src/assets/brand/logo.svg" alt="Memory Game logo" height="64">
+</picture>
+
+The name, logo files, colors and type, and where each one goes.
+
+## Name
+
+**Memory Game**: two words, each capitalized.
+
+## The mark
+
+Four cards in a 2×2 grid: a matched pair face up on the diagonal (top left, bottom right), the other two face down. Face-up cards are orange and show a white ♦. Face-down cards are navy, or indigo on dark backgrounds, with a dashed inset border.
+
+In-game card backs use the same face-down design.
+
+## Files
+
+Brand sources live in `src/assets/brand/`, for components to import. Files the browser or the OS requests by URL live in `public/`, served at the site root.
+
+| File                                                        | What                                    | Use                                                                                                                   |
+| ----------------------------------------------------------- | --------------------------------------- | --------------------------------------------------------------------------------------------------------------------- |
+| [logo.svg](../../src/assets/brand/logo.svg)                 | Mark and name                           | Light backgrounds, 32 px tall and up: README, social images.                                                          |
+| [logo-on-dark.svg](../../src/assets/brand/logo-on-dark.svg) | Mark and name                           | Dark backgrounds, same sizes.                                                                                         |
+| [mark.svg](../../src/assets/brand/mark.svg)                 | Cards only                              | Light backgrounds, 64 px and up.                                                                                      |
+| [mark-on-dark.svg](../../src/assets/brand/mark-on-dark.svg) | Cards only                              | Dark backgrounds, 64 px and up.                                                                                       |
+| [favicon.svg](../../public/favicon.svg)                     | Simplified mark                         | 16–48 px: browser tabs, bookmarks. Turns to the dark colors with the browser's dark mode.                             |
+| [favicon.ico](../../public/favicon.ico)                     | 16 and 32 px export of `favicon.svg`    | Browsers and tools that only read `/favicon.ico`. Light colors only.                                                  |
+| [app-icon.svg](../../src/assets/brand/app-icon.svg)         | Mark on a full-bleed navy tile          | Source of the app icons.                                                                                              |
+| [apple-touch-icon.png](../../public/apple-touch-icon.png)   | 180 px export of `app-icon.svg`, opaque | iOS home screen.                                                                                                      |
+| [icon-192.png](../../public/icon-192.png)                   | 192 px export of `app-icon.svg`, opaque | Web app manifest.                                                                                                     |
+| [icon-512.png](../../public/icon-512.png)                   | 512 px export of `app-icon.svg`, opaque | Web app manifest, also as the `maskable` icon.                                                                        |
+| [manifest.webmanifest](../../public/manifest.webmanifest)   | Web app manifest                        | Name, navy theme and background colors, and icons for installing the site as an app in its own window (`standalone`). |
+
+- [Layout.astro](../../src/layouts/Layout.astro) links the favicons, `apple-touch-icon.png` and the manifest, and sets the browser theme color to navy. The ICO link has `sizes="32x32"`, so Chrome picks the SVG.
+- Below 64 px, use `favicon.svg` instead of the mark: the gradients and the dashed border blur.
+- In the site header, use the mark with the name as HTML text in [Space Grotesk Bold](#type), not `logo.svg`: real text stays sharp and follows the theme.
+- When the name is visible next to the mark, hide the mark from assistive technology (`aria-hidden="true"` or `alt=""`). Every SVG has the accessible name "Memory Game" for when it stands alone.
+- Each SVG's gradient ids start with its file name (`logo-face`), so several can be inlined on one page.
+- PNG and ICO files are exports, not sources: after changing `favicon.svg` or `app-icon.svg`, run `npm run icons` ([Commands](../../AGENTS.md#commands)) and commit the results.
+
+## Geometry
+
+Units of the mark's 200-unit grid unless noted.
+
+| Part             | Spec                                                                                                                                                                                          |
+| ---------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Card             | 92 × 92, corner radius 20.                                                                                                                                                                    |
+| Gap              | 16.                                                                                                                                                                                           |
+| Margin           | `mark.svg` adds 20 on each side (240 × 240). The logo has none.                                                                                                                               |
+| Face-up symbol   | White ♦, 32 wide and 44 tall, corners rounded by a 6-wide stroke; centered on the card.                                                                                                       |
+| Face-down border | Dashed, inset 12, radius 8, 3 wide, white at 30% opacity (35% on dark). 24 dashes per card: `pathLength="240"`, `stroke-dasharray="6 4"`.                                                     |
+| Favicon          | 32-unit grid without margin, so edges land on whole pixels at 32 px: cards 15, gap 2, radius 3.5, ♦ 6 × 8. Flat colors, no border.                                                            |
+| App icon         | 512 tile. The grid, scaled to 300 wide, is centered inside the maskable safe zone (a centered circle 80% of the tile's width). Face-down border 4 wide at 40% opacity, so it shows at 180 px. |
+| Logo             | Mark, 48 gap, then the name: cap height 84 (the mark is 2.4× the cap height), centered on the mark vertically. Canvas 1048 × 200.                                                             |
+| Clear space      | Half a card (46) around the mark and the logo.                                                                                                                                                |
+
+## Colors
+
+The brand colors are Tailwind defaults, so classes like `bg-orange-600` match them exactly.
+
+| Color      | Hex       | Tailwind     | Use                                                                                                     |
+| ---------- | --------- | ------------ | ------------------------------------------------------------------------------------------------------- |
+| Orange 500 | `#F97316` | `orange-500` | Top of the face-up gradient. "Game" on dark backgrounds. Dark theme primary.                            |
+| Orange 600 | `#EA580C` | `orange-600` | Bottom of the face-up gradient; flat face-up cards in the favicon. "Game" on light.                     |
+| Orange 700 | `#C2410C` | `orange-700` | Light theme primary; orange text on light backgrounds.                                                  |
+| Navy       | `#1E1B4B` | `indigo-950` | Face-down cards, "Memory", app icon tile, browser theme color. Light theme text, dark theme background. |
+| Navy 900   | `#312E81` | `indigo-900` | Top of the face-down and tile gradients. Dark theme neutral.                                            |
+| Indigo 500 | `#6366F1` | `indigo-500` | Face-down cards on dark backgrounds (top of the gradient; flat in the dark-mode favicon).               |
+| Indigo 600 | `#4F46E5` | `indigo-600` | Bottom of the face-down gradient on dark backgrounds.                                                   |
+| Indigo 50  | `#EEF2FF` | `indigo-50`  | Light theme `base-200`.                                                                                 |
+| Indigo 100 | `#E0E7FF` | `indigo-100` | Light theme `base-300`.                                                                                 |
+| White      | `#FFFFFF` | `white`      | ♦ symbols, "Memory" on dark backgrounds, light theme background.                                        |
+
+Card gradients run from top left to bottom right; the app icon tile's runs from top to bottom.
+
+Contrast (WCAG 2): orange 600 and white are 3.56:1, and navy on orange 600 is 4.49:1, so orange 600 is for graphics and large text only. Normal text needs 4.5:1:
+
+- White on orange 700: 5.18:1.
+- Navy on orange 500: 5.70:1.
+- Navy on white, or white on navy: 15.99:1.
+
+## Theme
+
+Brand colors in daisyUI theme roles. Roles not listed keep daisyUI's defaults. The dark `base-200` and `base-300` are darker navy shades with no Tailwind name. [global.css](../../src/styles/global.css) loads daisyUI's default themes, not these roles.
+
+| Role              | Light                | Dark                 |
+| ----------------- | -------------------- | -------------------- |
+| `primary`         | Orange 700 `#C2410C` | Orange 500 `#F97316` |
+| `primary-content` | White `#FFFFFF`      | Navy `#1E1B4B`       |
+| `neutral`         | Navy `#1E1B4B`       | Navy 900 `#312E81`   |
+| `neutral-content` | White `#FFFFFF`      | White `#FFFFFF`      |
+| `base-100`        | White `#FFFFFF`      | Navy `#1E1B4B`       |
+| `base-200`        | Indigo 50 `#EEF2FF`  | `#17153B`            |
+| `base-300`        | Indigo 100 `#E0E7FF` | `#110F2E`            |
+| `base-content`    | Navy `#1E1B4B`       | White `#FFFFFF`      |
+
+The `-on-dark` files and the dark-mode favicon are made for dark theme backgrounds.
+
+## Type
+
+- **Name:** Space Grotesk Bold (700), letter spacing −0.02 em. The logo SVGs hold it as outlines, so they need no font. Space Grotesk is under the SIL Open Font License.
+- **UI:** the default system font stack.
