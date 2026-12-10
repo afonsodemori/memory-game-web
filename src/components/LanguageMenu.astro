@@ -1,6 +1,9 @@
 ---
 // The language menu in the footer (docs/specs/i18n.md#language-menu), shown once two or more locales are live.
 // Links go to the same page in each locale; picking one saves it, so / opens in that language.
+// The separator and the menu wrap as one. Below `sm` they always take their own line and the separator hides, so no
+// footer line starts or ends with one in any language. The nav and the summary are flex boxes, not inline content:
+// an inline `details` adds a strut below its baseline that lifts the menu off the other footer links.
 import { getTranslator } from '../i18n/messages';
 import { getLocale, hreflang, LOCALES, localeUrl, splitLocale } from '../i18n/locales';
 
@@ -15,11 +18,13 @@ const { path } = splitLocale(Astro.url.pathname);
 
 {
   LOCALES.length > 1 && (
-    <>
-      <span aria-hidden="true">·</span>
-      <nav aria-label={t('language.label')}>
+    <div class="flex items-center gap-x-1.5 max-sm:basis-full max-sm:justify-center">
+      <span aria-hidden="true" class="max-sm:hidden">
+        ·
+      </span>
+      <nav aria-label={t('language.label')} class="flex">
         <details class="dropdown dropdown-end dropdown-top">
-          <summary class="inline-flex link items-center gap-1 link-hover">
+          <summary class="flex link items-center gap-1 link-hover">
             <svg
               aria-hidden="true"
               viewBox="0 0 24 24"
@@ -53,7 +58,7 @@ const { path } = splitLocale(Astro.url.pathname);
           </ul>
         </details>
       </nav>
-    </>
+    </div>
   )
 }
 
