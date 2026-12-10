@@ -2,6 +2,13 @@
 
 Short log of decisions and why. Newest first. How to add or supersede an entry: [workflow.md](workflow.md#decisions-log).
 
+## 2026-12-10 — Load Space Grotesk with Astro's Fonts API
+
+- **Context:** The site header shows the brand name as HTML text in Space Grotesk Bold ([branding](specs/branding.md#type)), and no web font was loaded (#18).
+- **Decision:** Astro's built-in Fonts API with its Google provider: weight 700, normal style, latin subset. Astro downloads the files at build time, serves them from the site, preloads them, and generates a metric-matched fallback. Tailwind's `font-brand` class points at its CSS variable.
+- **Alternatives:** A committed woff2 with the API's local provider (no network at build time, but a binary to update by hand); `@fontsource/space-grotesk` (a dependency for one weight); a Google Fonts `<link>` (a third-party request on every visit).
+- **Consequences:** No new dependency, and no request to Google from visitors. Builds need network access to Google Fonts, which CI and the devcontainer have.
+
 ## 2026-12-10 — Load the cards from the CDN at runtime
 
 - **Context:** Card images live on `cdn.memory-game.afonso.dev`, listed by category in `cards/all.json`. Categories and cards change independently of the site (#18).

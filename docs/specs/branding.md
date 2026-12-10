@@ -104,4 +104,5 @@ The `-on-dark` files and the dark-mode favicon are made for dark theme backgroun
 ## Type
 
 - **Name:** Space Grotesk Bold (700), letter spacing −0.02 em. The logo SVGs hold it as outlines, so they need no font. Space Grotesk is under the SIL Open Font License.
+- The site loads Space Grotesk Bold (latin only) with Astro's Fonts API in [astro.config.mjs](../../astro.config.mjs), self-hosted, and [Layout.astro](../../src/layouts/Layout.astro) preloads it. Set it with the `font-brand` class.
 - **UI:** the default system font stack.
