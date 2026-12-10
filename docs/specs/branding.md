@@ -15,7 +15,7 @@ The name, logo files, colors and type, and where each one goes.
 
 Four cards in a 2×2 grid: a matched pair face up on the diagonal (top left, bottom right), the other two face down. Face-up cards are orange and show a white ♦. Face-down cards are navy, or indigo on dark backgrounds, with a dashed inset border.
 
-In-game card backs use the same face-down design.
+In-game card backs use the same face-down design: `card-back.svg` and `card-back-on-dark.svg` on the card CDN ([game](game.md#cards)).
 
 ## Files
 
