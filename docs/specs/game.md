@@ -43,4 +43,18 @@ The board shows a spinner while the catalog and the deal's images (card backs in
 - **Orientation:** set at the deal from the board area's shape. Wider than tall, the grid's long side runs across (Easy is 4 columns × 3 rows); otherwise it runs down (3 × 4). It stays until the next deal, so if the window changes shape, the cards only resize and never move.
 - **Size:** cards are square, as large as the board area allows, from 3 rem to 10 rem, with 0.5 rem gaps, centered. Where 3 rem cards don't fit, the board scrolls.
 - **Card back:** `card-back.svg`, or `card-back-on-dark.svg` when the browser prefers dark.
-- Each card is a button labelled "Card 1", "Card 2", … in reading order, inside a group labelled "Cards".
+
+## Turns
+
+- A turn is two cards. Clicking a face-down card turns it face up with a 3D flip (0.3 s); cards of the current turn get a primary ring.
+- **Match:** both cards stay face up for the rest of the game.
+- **Mismatch:** both stay on show for 1 s, then turn back face down. Clicking another face-down card before then turns them back at once and starts the next turn with that card.
+- Clicking a card that is face up, matched or part of the mismatch on show does nothing.
+- The face image is added when a card first turns up; it was preloaded with the deal, so it shows at once.
+
+## Accessibility
+
+- Each card is a button, in reading order inside a group labelled "Cards", playable with Tab and Enter or Space. Its label says what is visible: "Card 3", "Card 3, Bee", or "Card 3, Bee, matched". Matched cards are `aria-disabled`, so they stay focusable and focus doesn't jump.
+- A polite live region announces each flip: "Bee." for the first card of a turn, then "Match: Bee." or "No match: Bee and Fox.".
+- Keyboard focus shows a primary outline.
+- With reduced motion, cards turn over without the flip animation.

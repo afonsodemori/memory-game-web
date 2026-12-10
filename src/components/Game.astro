@@ -40,15 +40,30 @@ import { DEFAULT_DIFFICULTY_ID, DIFFICULTIES } from '../game/difficulty';
     <div data-grid role="group" aria-label="Cards" class="board-grid"></div>
   </div>
 
+  <p data-announcer aria-live="polite" class="sr-only"></p>
+
+  <!-- A card turns over in 3D: the back faces the player when face down, the face (rotated half a turn) when up.
+       The corner radius matches the card backs' (20 of 92). Cards of the current turn get a ring. -->
   <template data-card-template>
     <button
       type="button"
-      class="rounded-[21.74%] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+      data-state="down"
+      class="group cursor-pointer rounded-[21.74%] perspective-[60rem] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary aria-disabled:cursor-default data-current:ring-3 data-current:ring-primary"
     >
-      <picture>
-        <source srcset={CARD_BACK_ON_DARK_URL} media="(prefers-color-scheme: dark)" />
-        <img src={CARD_BACK_URL} alt="" draggable="false" class="size-full select-none" />
-      </picture>
+      <span
+        class="relative block size-full transform-3d group-data-[state=matched]:rotate-y-180 group-data-[state=up]:rotate-y-180 motion-safe:transition-transform motion-safe:duration-300"
+      >
+        <picture class="absolute inset-0 backface-hidden">
+          <source srcset={CARD_BACK_ON_DARK_URL} media="(prefers-color-scheme: dark)" />
+          <img src={CARD_BACK_URL} alt="" draggable="false" class="size-full select-none" />
+        </picture>
+        <img
+          data-face
+          alt=""
+          draggable="false"
+          class="absolute inset-0 size-full rotate-y-180 rounded-[21.74%] object-cover select-none backface-hidden"
+        />
+      </span>
     </button>
   </template>
 </div>
@@ -89,7 +104,10 @@ import { DEFAULT_DIFFICULTY_ID, DIFFICULTIES } from '../game/difficulty';
   } from '../game/cards';
   import { deal } from '../game/deck';
   import { DIFFICULTIES, fits, gridShape, isPlayable, pairs, type Difficulty } from '../game/difficulty';
-  import { newGame, type Game } from '../game/game';
+  import { flip, hasMismatch, hideMismatch, newGame, type Game } from '../game/game';
+
+  /** How long a mismatch stays on show before turning back. */
+  const MISMATCH_MS = 1000;
 
   const root = document.querySelector<HTMLElement>('[data-game]')!;
   const find = <T extends Element>(selector: string) => root.querySelector<T>(selector)!;
@@ -101,9 +119,13 @@ import { DEFAULT_DIFFICULTY_ID, DIFFICULTIES } from '../game/difficulty';
   const loading = find<HTMLElement>('[data-loading]');
   const error = find<HTMLElement>('[data-error]');
   const cardTemplate = find<HTMLTemplateElement>('[data-card-template]');
+  const announcer = find<HTMLElement>('[data-announcer]');
 
   let categories: Category[] = [];
   let game: Game | null = null;
+  /** The category of the cards on the board. */
+  let slug = '';
+  let mismatchTimer: ReturnType<typeof setTimeout> | undefined;
   /** Counts deals, so a deal still loading when a newer one starts is dropped. */
   let dealCount = 0;
   /** What Retry does: load the catalog again, or deal again. */
@@ -115,6 +137,10 @@ import { DEFAULT_DIFFICULTY_ID, DIFFICULTIES } from '../game/difficulty';
     void newDeal();
   });
   difficultySelect.addEventListener('change', () => void newDeal());
+  grid.addEventListener('click', (event) => {
+    const button = (event.target as Element).closest<HTMLElement>('[data-index]');
+    if (button) flipCard(Number(button.dataset.index));
+  });
 
   void loadCatalog();
 
@@ -165,6 +191,8 @@ import { DEFAULT_DIFFICULTY_ID, DIFFICULTIES } from '../game/difficulty';
     const faces = deal(category.cards, pairs(difficulty));
 
     game = null;
+    clearTimeout(mismatchTimer);
+    announcer.textContent = '';
     grid.replaceChildren();
     showStatus('loading');
     try {
@@ -180,6 +208,7 @@ import { DEFAULT_DIFFICULTY_ID, DIFFICULTIES } from '../game/difficulty';
     if (id !== dealCount) return;
 
     game = newGame(faces);
+    slug = category.slug;
     // The orientation is fixed for the whole deal, so cards never move if the board changes shape.
     const { cols, rows } = gridShape(difficulty, board.clientWidth > board.clientHeight);
     grid.style.setProperty('--cols', String(cols));
@@ -193,6 +222,55 @@ import { DEFAULT_DIFFICULTY_ID, DIFFICULTIES } from '../game/difficulty';
     button.dataset.index = String(index);
     button.setAttribute('aria-label', `Card ${index + 1}`);
     return button;
+  }
+
+  function flipCard(index: number) {
+    if (!game) return;
+    const before = game;
+    game = flip(game, index);
+    if (game === before) return;
+
+    clearTimeout(mismatchTimer);
+    render();
+    announce(index);
+    if (hasMismatch(game)) {
+      mismatchTimer = setTimeout(() => {
+        game = hideMismatch(game!);
+        render();
+      }, MISMATCH_MS);
+    }
+  }
+
+  /** Brings every card on the board in line with the game state. */
+  function render() {
+    if (!game) return;
+    for (const button of grid.querySelectorAll<HTMLElement>('[data-index]')) {
+      const index = Number(button.dataset.index);
+      const { face, state } = game.cards[index]!;
+      const name = labelFromSlug(face);
+      button.dataset.state = state;
+      button.toggleAttribute('data-current', game.open.includes(index));
+      button.setAttribute(
+        'aria-label',
+        { down: `Card ${index + 1}`, up: `Card ${index + 1}, ${name}`, matched: `Card ${index + 1}, ${name}, matched` }[
+          state
+        ],
+      );
+      if (state === 'matched') button.setAttribute('aria-disabled', 'true');
+      else button.removeAttribute('aria-disabled');
+      // The face is added when the card first turns up; the preloaded image shows at once.
+      const image = button.querySelector<HTMLImageElement>('[data-face]')!;
+      if (state !== 'down' && !image.getAttribute('src')) image.src = cardUrl(slug, face);
+    }
+  }
+
+  /** Tells screen reader users what the flip turned up. */
+  function announce(index: number) {
+    if (!game) return;
+    const name = (i: number) => labelFromSlug(game!.cards[i]!.face);
+    if (game.cards[index]!.state === 'matched') announcer.textContent = `Match: ${name(index)}.`;
+    else if (hasMismatch(game)) announcer.textContent = `No match: ${name(game.open[0]!)} and ${name(index)}.`;
+    else announcer.textContent = `${name(index)}.`;
   }
 
   /** Loads and decodes images, so cards show at once when dealt and flipped. */
