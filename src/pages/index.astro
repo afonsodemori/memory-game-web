@@ -1,16 +1,28 @@
 ---
+import Layout from '../layouts/Layout.astro';
+import Logo from '../assets/brand/logo-on-dark.svg';
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<Layout>
+  <main
+    class="flex min-h-dvh flex-col items-center justify-center gap-8 bg-linear-to-b from-indigo-900 to-indigo-950 px-6 py-16 text-center"
+  >
+    <h1 class="w-full max-w-xl">
+      <Logo class="h-auto w-full" />
+    </h1>
+    <p class="max-w-md text-lg text-balance text-indigo-100 sm:text-xl">
+      A memory card game for the browser: flip the cards and find the pairs.
+    </p>
+    <p class="rounded-full bg-orange-500 px-4 py-1.5 text-sm font-semibold tracking-wide text-indigo-950 uppercase">
+      Coming soon
+    </p>
+  </main>
+</Layout>
+
+<style is:global>
+  /* daisyUI paints the root (seen on overscroll) with --root-bg; match the page's navy. */
+  html:root {
+    --root-bg: var(--color-indigo-950);
+    color-scheme: dark;
+  }
+</style>

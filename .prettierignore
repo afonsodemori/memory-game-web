@@ -1,0 +1,5 @@
+dist/
+.astro/
+.data/
+package-lock.json
+.cloudflare/

@@ -1,5 +1,9 @@
+.data/
+
 # build output
 dist/
+# cf build output
+.cloudflare/
 # generated types
 .astro/
 
@@ -22,3 +26,6 @@ pnpm-debug.log*
 
 # jetbrains setting folder
 .idea/
+
+# Playwright MCP output (screenshots, snapshots)
+.playwright-mcp/
