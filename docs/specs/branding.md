@@ -85,7 +85,7 @@ Contrast (WCAG 2): orange 600 and white are 3.56:1, and navy on orange 600 is 4.
 
 ## Theme
 
-Brand colors in daisyUI theme roles. Roles not listed keep daisyUI's defaults. The dark `base-200` and `base-300` are darker navy shades with no Tailwind name. [global.css](../../src/styles/global.css) loads daisyUI's default themes, not these roles.
+Brand colors in daisyUI theme roles. Roles not listed keep daisyUI's defaults. The dark `base-200` and `base-300` are darker navy shades with no Tailwind name. [global.css](../../src/styles/global.css) applies these roles to daisyUI's `light` theme (the default) and `dark` theme (used when the browser prefers dark), and loads no other themes.
 
 | Role              | Light                | Dark                 |
 | ----------------- | -------------------- | -------------------- |
