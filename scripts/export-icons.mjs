@@ -1,5 +1,6 @@
 // @ts-check
-// Exports the PNG and ICO icons in public/ from their SVG sources (docs/specs/branding.md).
+// Exports the PNG and ICO icons and the social image in public/ from their SVG sources
+// (docs/specs/branding.md).
 // Run `npm run icons` after changing a source, and commit the results.
 // librsvg may print a Fontconfig warning: the icons have no text, so it is harmless.
 import { readFile, writeFile } from 'node:fs/promises';
@@ -8,6 +9,7 @@ import sharp from 'sharp';
 const root = new URL('..', import.meta.url);
 const favicon = await readFile(new URL('public/favicon.svg', root));
 const appIcon = await readFile(new URL('src/assets/brand/app-icon.svg', root));
+const logoOnDark = await readFile(new URL('src/assets/brand/logo-on-dark.svg', root));
 
 /**
  * Renders an SVG to a square PNG. It is drawn large first (density) and then scaled down,
@@ -43,6 +45,30 @@ function ico(images) {
   return Buffer.concat([header, ...images.map((image) => image.data)]);
 }
 
+/**
+ * Renders the social image (Open Graph): the logo, 840 px wide, centered on the home page's
+ * navy 900 → navy gradient. 1200 × 630 and opaque.
+ */
+async function ogImage() {
+  const [width, height, logoWidth] = [1200, 630, 840];
+  const background = Buffer.from(
+    `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}">
+      <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#312E81"/>
+        <stop offset="1" stop-color="#1E1B4B"/>
+      </linearGradient>
+      <rect width="100%" height="100%" fill="url(#bg)"/>
+    </svg>`,
+  );
+  // Drawn large first (density), then scaled down, as the icons are.
+  const logo = await sharp(logoOnDark, { density: 288 }).resize({ width: logoWidth }).png().toBuffer();
+  return sharp(background)
+    .composite([{ input: logo, gravity: 'centre' }])
+    .removeAlpha()
+    .png({ compressionLevel: 9 })
+    .toBuffer();
+}
+
 /** @param {number} size */
 const faviconEntry = async (size) => ({ size, data: await png(favicon, size, { density: 600 }) });
 // App icons are opaque: iOS shows transparent pixels as black.
@@ -55,6 +81,7 @@ const outputs = {
   'public/apple-touch-icon.png': () => appIconPng(180),
   'public/icon-192.png': () => appIconPng(192),
   'public/icon-512.png': () => appIconPng(512),
+  'public/og-image.png': ogImage,
 };
 
 for (const [file, render] of Object.entries(outputs)) {
