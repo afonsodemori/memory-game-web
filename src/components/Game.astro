@@ -24,6 +24,10 @@ import { DEFAULT_DIFFICULTY_ID, DIFFICULTIES } from '../game/difficulty';
         }
       </select>
     </label>
+    <p class="flex gap-4 px-2 text-sm tabular-nums">
+      <span>Moves <strong data-moves>0</strong></span>
+      <span>Time <strong data-time>0:00</strong></span>
+    </p>
   </div>
 
   <div data-board class="board relative min-h-0 flex-1">
@@ -104,7 +108,8 @@ import { DEFAULT_DIFFICULTY_ID, DIFFICULTIES } from '../game/difficulty';
   } from '../game/cards';
   import { deal } from '../game/deck';
   import { DIFFICULTIES, fits, gridShape, isPlayable, pairs, type Difficulty } from '../game/difficulty';
-  import { flip, hasMismatch, hideMismatch, newGame, type Game } from '../game/game';
+  import { flip, hasMismatch, hideMismatch, isWon, newGame, type Game } from '../game/game';
+  import { formatTime } from '../game/time';
 
   /** How long a mismatch stays on show before turning back. */
   const MISMATCH_MS = 1000;
@@ -120,12 +125,18 @@ import { DEFAULT_DIFFICULTY_ID, DIFFICULTIES } from '../game/difficulty';
   const error = find<HTMLElement>('[data-error]');
   const cardTemplate = find<HTMLTemplateElement>('[data-card-template]');
   const announcer = find<HTMLElement>('[data-announcer]');
+  const movesText = find<HTMLElement>('[data-moves]');
+  const timeText = find<HTMLElement>('[data-time]');
 
   let categories: Category[] = [];
   let game: Game | null = null;
   /** The category of the cards on the board. */
   let slug = '';
   let mismatchTimer: ReturnType<typeof setTimeout> | undefined;
+  /** When the first card of the deal was flipped, and when the game was won (`performance.now()`). */
+  let startedAt: number | null = null;
+  let endedAt: number | null = null;
+  let clockTimer: ReturnType<typeof setInterval> | undefined;
   /** Counts deals, so a deal still loading when a newer one starts is dropped. */
   let dealCount = 0;
   /** What Retry does: load the catalog again, or deal again. */
@@ -191,7 +202,9 @@ import { DEFAULT_DIFFICULTY_ID, DIFFICULTIES } from '../game/difficulty';
     const faces = deal(category.cards, pairs(difficulty));
 
     game = null;
+    render();
     clearTimeout(mismatchTimer);
+    resetClock();
     announcer.textContent = '';
     grid.replaceChildren();
     showStatus('loading');
@@ -231,6 +244,8 @@ import { DEFAULT_DIFFICULTY_ID, DIFFICULTIES } from '../game/difficulty';
     if (game === before) return;
 
     clearTimeout(mismatchTimer);
+    if (startedAt === null) startClock();
+    if (isWon(game)) stopClock();
     render();
     announce(index);
     if (hasMismatch(game)) {
@@ -241,8 +256,35 @@ import { DEFAULT_DIFFICULTY_ID, DIFFICULTIES } from '../game/difficulty';
     }
   }
 
-  /** Brings every card on the board in line with the game state. */
+  function startClock() {
+    startedAt = performance.now();
+    clockTimer = setInterval(renderTime, 250);
+  }
+
+  function stopClock() {
+    endedAt = performance.now();
+    clearInterval(clockTimer);
+    renderTime();
+  }
+
+  function resetClock() {
+    clearInterval(clockTimer);
+    startedAt = endedAt = null;
+    renderTime();
+  }
+
+  /** Time since the first flip, up to the win. Worked out from the start each tick, so it doesn't drift. */
+  function elapsed(): number {
+    return startedAt === null ? 0 : (endedAt ?? performance.now()) - startedAt;
+  }
+
+  function renderTime() {
+    timeText.textContent = formatTime(elapsed());
+  }
+
+  /** Brings the move count and every card on the board in line with the game state. */
   function render() {
+    movesText.textContent = String(game?.moves ?? 0);
     if (!game) return;
     for (const button of grid.querySelectorAll<HTMLElement>('[data-index]')) {
       const index = Number(button.dataset.index);

@@ -52,6 +52,14 @@ The board shows a spinner while the catalog and the deal's images (card backs in
 - Clicking a card that is face up, matched or part of the mismatch on show does nothing.
 - The face image is added when a card first turns up; it was preloaded with the deal, so it shows at once.
 
+## Moves and time
+
+The toolbar shows "Moves" and "Time" after the selects (on their own line where the selects fill the width).
+
+- **Moves:** one per turn, counted when its second card turns up.
+- **Time:** `m:ss`, minutes not rolling over into hours. It starts at the deal's first flip, stops when the last pair is matched, and keeps running while the tab is hidden.
+- A new deal resets both to 0 and 0:00.
+
 ## Accessibility
 
 - Each card is a button, in reading order inside a group labelled "Cards", playable with Tab and Enter or Space. Its label says what is visible: "Card 3", "Card 3, Bee", or "Card 3, Bee, matched". Matched cards are `aria-disabled`, so they stay focusable and focus doesn't jump.
