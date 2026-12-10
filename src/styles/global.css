@@ -31,3 +31,8 @@
   --color-base-300: #110f2e;
   --color-base-content: #ffffff;
 }
+
+/* Brand name type, loaded by Astro's Fonts API (astro.config.mjs): the `font-brand` class. */
+@theme inline {
+  --font-brand: var(--font-space-grotesk);
+}

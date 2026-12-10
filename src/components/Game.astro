@@ -1,0 +1,364 @@
+---
+// The game (docs/specs/game.md): toolbar, board, and the script that runs them.
+import { CARD_BACK_ON_DARK_URL, CARD_BACK_URL } from '../game/cards';
+import { DEFAULT_DIFFICULTY_ID, DIFFICULTIES } from '../game/difficulty';
+---
+
+<div data-game class="flex min-h-0 flex-1 flex-col gap-3 p-3">
+  <div class="flex flex-wrap items-center justify-center gap-2">
+    <label class="select w-auto select-sm">
+      <span class="label">Category</span>
+      <select data-category disabled>
+        <option>Loading…</option>
+      </select>
+    </label>
+    <label class="select w-auto select-sm">
+      <span class="label">Difficulty</span>
+      <select data-difficulty disabled>
+        {
+          DIFFICULTIES.map((d) => (
+            <option value={d.id} selected={d.id === DEFAULT_DIFFICULTY_ID}>
+              {d.name} ({d.short}×{d.long})
+            </option>
+          ))
+        }
+      </select>
+    </label>
+    <button data-restart type="button" disabled class="btn btn-sm">Restart</button>
+    <p class="flex gap-4 px-2 text-sm tabular-nums">
+      <span>Moves <strong data-moves>0</strong></span>
+      <span>Time <strong data-time>0:00</strong></span>
+    </p>
+  </div>
+
+  <div data-board class="board relative min-h-0 flex-1">
+    <div data-loading role="status" class="absolute inset-0 grid place-items-center">
+      <span class="loading loading-lg loading-spinner text-primary" aria-hidden="true"></span>
+      <span class="sr-only">Loading cards…</span>
+    </div>
+    <div data-error hidden class="absolute inset-0 grid place-items-center p-4">
+      <div role="alert" class="alert alert-error">
+        <span>Couldn't load the cards.</span>
+        <button data-retry type="button" class="btn btn-sm">Retry</button>
+      </div>
+    </div>
+    <div data-grid role="group" aria-label="Cards" class="board-grid"></div>
+  </div>
+
+  <p data-announcer aria-live="polite" class="sr-only"></p>
+
+  <dialog data-win class="modal" aria-labelledby="win-title" aria-describedby="win-summary">
+    <div class="modal-box text-center">
+      <h2 id="win-title" class="text-2xl font-bold">All pairs found!</h2>
+      <p id="win-summary" class="mt-2 tabular-nums"></p>
+      <form method="dialog" class="modal-action justify-center">
+        <button data-play-again type="button" autofocus class="btn btn-primary">Play again</button>
+        <button class="btn">Close</button>
+      </form>
+    </div>
+    <form method="dialog" class="modal-backdrop">
+      <button tabindex="-1">Close</button>
+    </form>
+  </dialog>
+
+  <!-- A card turns over in 3D: the back faces the player when face down, the face (rotated half a turn) when up.
+       The corner radius matches the card backs' (20 of 92). Cards of the current turn get a ring. -->
+  <template data-card-template>
+    <button
+      type="button"
+      data-state="down"
+      class="group cursor-pointer rounded-[21.74%] perspective-[60rem] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary aria-disabled:cursor-default data-current:ring-3 data-current:ring-primary"
+    >
+      <span
+        class="relative block size-full transform-3d group-data-[state=matched]:rotate-y-180 group-data-[state=up]:rotate-y-180 motion-safe:transition-transform motion-safe:duration-300"
+      >
+        <picture class="absolute inset-0 backface-hidden">
+          <source srcset={CARD_BACK_ON_DARK_URL} media="(prefers-color-scheme: dark)" />
+          <img src={CARD_BACK_URL} alt="" draggable="false" class="size-full select-none" />
+        </picture>
+        <img
+          data-face
+          alt=""
+          draggable="false"
+          class="absolute inset-0 size-full rotate-y-180 rounded-[21.74%] object-cover select-none backface-hidden"
+        />
+      </span>
+    </button>
+  </template>
+</div>
+
+<style>
+  /* Board geometry, which utility classes can't express readably. The board is a size container;
+     each card is as large as both of its sides allow, between 3 and 10 rem. Below 3 rem the board scrolls. */
+  .board {
+    container-type: size;
+    overflow: auto;
+  }
+
+  .board-grid {
+    --gap: 0.5rem;
+    --fit: min(
+      (100cqw - (var(--cols) - 1) * var(--gap)) / var(--cols),
+      (100cqh - (var(--rows) - 1) * var(--gap)) / var(--rows)
+    );
+    --card: clamp(3rem, var(--fit), 10rem);
+    display: grid;
+    grid-template-columns: repeat(var(--cols, 1), var(--card));
+    grid-auto-rows: var(--card);
+    gap: var(--gap);
+    justify-content: safe center;
+    align-content: safe center;
+    min-height: 100%;
+  }
+</style>
+
+<script>
+  import {
+    CARD_BACK_ON_DARK_URL,
+    CARD_BACK_URL,
+    cardUrl,
+    labelFromSlug,
+    loadCategories,
+    type Category,
+  } from '../game/cards';
+  import { deal } from '../game/deck';
+  import { DIFFICULTIES, fits, gridShape, isPlayable, pairs, type Difficulty } from '../game/difficulty';
+  import { flip, hasMismatch, hideMismatch, isWon, newGame, type Game } from '../game/game';
+  import { formatTime } from '../game/time';
+
+  /** How long a mismatch stays on show before turning back. */
+  const MISMATCH_MS = 1000;
+
+  const root = document.querySelector<HTMLElement>('[data-game]')!;
+  const find = <T extends Element>(selector: string) => root.querySelector<T>(selector)!;
+
+  const categorySelect = find<HTMLSelectElement>('[data-category]');
+  const difficultySelect = find<HTMLSelectElement>('[data-difficulty]');
+  const board = find<HTMLElement>('[data-board]');
+  const grid = find<HTMLElement>('[data-grid]');
+  const loading = find<HTMLElement>('[data-loading]');
+  const error = find<HTMLElement>('[data-error]');
+  const cardTemplate = find<HTMLTemplateElement>('[data-card-template]');
+  const announcer = find<HTMLElement>('[data-announcer]');
+  const movesText = find<HTMLElement>('[data-moves]');
+  const timeText = find<HTMLElement>('[data-time]');
+  const restartButton = find<HTMLButtonElement>('[data-restart]');
+  const winDialog = find<HTMLDialogElement>('[data-win]');
+  const winSummary = find<HTMLElement>('#win-summary');
+
+  let categories: Category[] = [];
+  let game: Game | null = null;
+  /** The category of the cards on the board. */
+  let slug = '';
+  let mismatchTimer: ReturnType<typeof setTimeout> | undefined;
+  /** When the first card of the deal was flipped, and when the game was won (`performance.now()`). */
+  let startedAt: number | null = null;
+  let endedAt: number | null = null;
+  let clockTimer: ReturnType<typeof setInterval> | undefined;
+  /** Counts deals, so a deal still loading when a newer one starts is dropped. */
+  let dealCount = 0;
+  /** What Retry does: load the catalog again, or deal again. */
+  let retry: () => void = loadCatalog;
+
+  find<HTMLButtonElement>('[data-retry]').addEventListener('click', () => retry());
+  categorySelect.addEventListener('change', () => {
+    updateDifficulties();
+    void newDeal();
+  });
+  difficultySelect.addEventListener('change', () => void newDeal());
+  restartButton.addEventListener('click', () => void newDeal());
+  find<HTMLButtonElement>('[data-play-again]').addEventListener('click', () => {
+    winDialog.close();
+    void newDeal();
+  });
+  grid.addEventListener('click', (event) => {
+    const button = (event.target as Element).closest<HTMLElement>('[data-index]');
+    if (button) flipCard(Number(button.dataset.index));
+  });
+
+  void loadCatalog();
+
+  async function loadCatalog() {
+    showStatus('loading');
+    try {
+      categories = (await loadCategories()).filter(isPlayable);
+      if (categories.length === 0) throw new Error('No category has enough cards.');
+    } catch (cause) {
+      console.error(cause);
+      retry = loadCatalog;
+      showStatus('error');
+      return;
+    }
+    categorySelect.replaceChildren(...categories.map((c) => new Option(labelFromSlug(c.slug), c.slug)));
+    categorySelect.disabled = false;
+    difficultySelect.disabled = false;
+    restartButton.disabled = false;
+    updateDifficulties();
+    await newDeal();
+  }
+
+  function selectedCategory(): Category {
+    return categories.find((c) => c.slug === categorySelect.value) ?? categories[0]!;
+  }
+
+  function selectedDifficulty(): Difficulty {
+    return DIFFICULTIES.find((d) => d.id === difficultySelect.value) ?? DIFFICULTIES[0]!;
+  }
+
+  /** Disables the grids the category can't fill; if the chosen one is among them, picks the largest that fits. */
+  function updateDifficulties() {
+    const category = selectedCategory();
+    for (const option of difficultySelect.options) {
+      option.disabled = !fits(
+        DIFFICULTIES.find((d) => d.id === option.value)!,
+        category,
+      );
+    }
+    if (difficultySelect.selectedOptions[0]?.disabled) {
+      difficultySelect.value = DIFFICULTIES.findLast((d) => fits(d, category))!.id;
+    }
+  }
+
+  async function newDeal() {
+    const id = ++dealCount;
+    const category = selectedCategory();
+    const difficulty = selectedDifficulty();
+    const faces = deal(category.cards, pairs(difficulty));
+
+    game = null;
+    render();
+    clearTimeout(mismatchTimer);
+    resetClock();
+    announcer.textContent = '';
+    grid.replaceChildren();
+    showStatus('loading');
+    try {
+      const urls = [...new Set(faces)].map((face) => cardUrl(category.slug, face));
+      await preload([...urls, CARD_BACK_URL, CARD_BACK_ON_DARK_URL]);
+    } catch (cause) {
+      if (id !== dealCount) return;
+      console.error(cause);
+      retry = newDeal;
+      showStatus('error');
+      return;
+    }
+    if (id !== dealCount) return;
+
+    game = newGame(faces);
+    slug = category.slug;
+    // The orientation is fixed for the whole deal, so cards never move if the board changes shape.
+    const { cols, rows } = gridShape(difficulty, board.clientWidth > board.clientHeight);
+    grid.style.setProperty('--cols', String(cols));
+    grid.style.setProperty('--rows', String(rows));
+    grid.replaceChildren(...game.cards.map((_, i) => createCard(i)));
+    showStatus('ready');
+  }
+
+  function createCard(index: number): HTMLButtonElement {
+    const button = cardTemplate.content.firstElementChild!.cloneNode(true) as HTMLButtonElement;
+    button.dataset.index = String(index);
+    button.setAttribute('aria-label', `Card ${index + 1}`);
+    return button;
+  }
+
+  function flipCard(index: number) {
+    if (!game) return;
+    const before = game;
+    game = flip(game, index);
+    if (game === before) return;
+
+    clearTimeout(mismatchTimer);
+    if (startedAt === null) startClock();
+    if (isWon(game)) stopClock();
+    render();
+    announce(index);
+    if (isWon(game)) showWin();
+    if (hasMismatch(game)) {
+      mismatchTimer = setTimeout(() => {
+        game = hideMismatch(game!);
+        render();
+      }, MISMATCH_MS);
+    }
+  }
+
+  function startClock() {
+    startedAt = performance.now();
+    clockTimer = setInterval(renderTime, 250);
+  }
+
+  function stopClock() {
+    endedAt = performance.now();
+    clearInterval(clockTimer);
+    renderTime();
+  }
+
+  function resetClock() {
+    clearInterval(clockTimer);
+    startedAt = endedAt = null;
+    renderTime();
+  }
+
+  /** Time since the first flip, up to the win. Worked out from the start each tick, so it doesn't drift. */
+  function elapsed(): number {
+    return startedAt === null ? 0 : (endedAt ?? performance.now()) - startedAt;
+  }
+
+  function renderTime() {
+    timeText.textContent = formatTime(elapsed());
+  }
+
+  /** Brings the move count and every card on the board in line with the game state. */
+  function render() {
+    movesText.textContent = String(game?.moves ?? 0);
+    if (!game) return;
+    for (const button of grid.querySelectorAll<HTMLElement>('[data-index]')) {
+      const index = Number(button.dataset.index);
+      const { face, state } = game.cards[index]!;
+      const name = labelFromSlug(face);
+      button.dataset.state = state;
+      button.toggleAttribute('data-current', game.open.includes(index));
+      button.setAttribute(
+        'aria-label',
+        { down: `Card ${index + 1}`, up: `Card ${index + 1}, ${name}`, matched: `Card ${index + 1}, ${name}, matched` }[
+          state
+        ],
+      );
+      if (state === 'matched') button.setAttribute('aria-disabled', 'true');
+      else button.removeAttribute('aria-disabled');
+      // The face is added when the card first turns up; the preloaded image shows at once.
+      const image = button.querySelector<HTMLImageElement>('[data-face]')!;
+      if (state !== 'down' && !image.getAttribute('src')) image.src = cardUrl(slug, face);
+    }
+  }
+
+  /** Opens the win screen. It is named and described by its text, so screen readers read the summary on open. */
+  function showWin() {
+    winSummary.textContent = `${game!.moves} moves in ${formatTime(elapsed())}.`;
+    winDialog.showModal();
+  }
+
+  /** Tells screen reader users what the flip turned up. */
+  function announce(index: number) {
+    if (!game) return;
+    const name = (i: number) => labelFromSlug(game!.cards[i]!.face);
+    if (game.cards[index]!.state === 'matched') announcer.textContent = `Match: ${name(index)}.`;
+    else if (hasMismatch(game)) announcer.textContent = `No match: ${name(game.open[0]!)} and ${name(index)}.`;
+    else announcer.textContent = `${name(index)}.`;
+  }
+
+  /** Loads and decodes images, so cards show at once when dealt and flipped. */
+  function preload(urls: string[]): Promise<unknown> {
+    return Promise.all(
+      urls.map((url) => {
+        const image = new Image();
+        image.src = url;
+        return image.decode();
+      }),
+    );
+  }
+
+  function showStatus(status: 'loading' | 'error' | 'ready') {
+    loading.hidden = status !== 'loading';
+    error.hidden = status !== 'error';
+  }
+</script>

@@ -15,7 +15,7 @@ The name, logo files, colors and type, and where each one goes.
 
 Four cards in a 2×2 grid: a matched pair face up on the diagonal (top left, bottom right), the other two face down. Face-up cards are orange and show a white ♦. Face-down cards are navy, or indigo on dark backgrounds, with a dashed inset border.
 
-In-game card backs use the same face-down design.
+In-game card backs use the same face-down design: `card-back.svg` and `card-back-on-dark.svg` on the card CDN ([game](game.md#cards)).
 
 ## Files
 
@@ -104,4 +104,5 @@ The `-on-dark` files and the dark-mode favicon are made for dark theme backgroun
 ## Type
 
 - **Name:** Space Grotesk Bold (700), letter spacing −0.02 em. The logo SVGs hold it as outlines, so they need no font. Space Grotesk is under the SIL Open Font License.
+- The site loads Space Grotesk Bold (latin only) with Astro's Fonts API in [astro.config.mjs](../../astro.config.mjs), self-hosted, and [Layout.astro](../../src/layouts/Layout.astro) preloads it. Set it with the `font-brand` class.
 - **UI:** the default system font stack.

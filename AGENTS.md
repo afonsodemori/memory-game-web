@@ -14,6 +14,7 @@ Guide for agents working in this repository. What the project is: [README.md](RE
 - VS Code devcontainer ([.devcontainer/](.devcontainer/)) with Node 24 and npm. No Docker inside the container.
 - `gh` is authenticated with a fine-grained token with limited permissions. If a call is refused, tell the developer instead of working around it.
 - Playwright MCP server (`playwright`, in [.mcp.json](.mcp.json)) with headless Chromium, installed by [.devcontainer/install.sh](.devcontainer/install.sh) ([why](docs/decisions.md#2026-12-10--playwright-mcp-as-agent-tooling-outside-packagejson)). To check a page visually, start the dev server (`npm run dev -- --background`) and use the MCP tools against http://localhost:4321: screenshots, phone widths, dark mode, console. Its output (screenshots, snapshots, logs) goes to `.playwright-mcp/`, which is git-ignored; the server can't write outside the repository. The `@playwright/mcp` version is pinned in both files; bump them together.
+- The game loads its cards from a CDN in the browser ([why](docs/decisions.md#2026-12-10--load-the-cards-from-the-cdn-at-runtime)). The CDN allows only `localhost` and `127.0.0.1` on ports 4321 and 4322 locally (CORS); on any other port or host, cards fail to load.
 - Cloudflare's CLI `cf` is a dev dependency ([why](docs/decisions.md#2026-12-09--install-cf-as-a-pinned-dev-dependency)); run it with `npx cf`. Deploys run in CI, not from here ([Environments](docs/workflow.md#environments)).
 
 ## Commands
@@ -39,9 +40,11 @@ Every command marked **Check** must pass before a PR ([Pull requests](docs/workf
 
 ```text
 src/pages/            Routes; each file is a page (index.astro → /)
+src/components/       Astro components, with their client-side scripts
 src/layouts/          Page layouts (Layout.astro imports the global stylesheet)
 src/styles/           global.css: Tailwind and daisyUI
 src/assets/brand/     Logo and app icon sources (docs/specs/branding.md)
+src/game/             Game logic: framework-free TypeScript, no DOM
 public/               Static files served as-is: favicons, app icons, social image, web app manifest
 scripts/              export-icons.mjs (npm run icons)
 docs/                 Workflow, decisions, specs
