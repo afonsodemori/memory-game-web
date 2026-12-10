@@ -31,7 +31,7 @@ Run from the repository root.
 | `npm run test:watch`          | Run the unit tests in watch mode.                                                                                                          |       |
 | `npm run format`              | Format every file with Prettier.                                                                                                           |       |
 | `npm run format:check`        | Check formatting without writing.                                                                                                          | ✓     |
-| `npm run icons`               | Export the PNG and ICO icons in `public/` from their SVG sources ([branding](docs/specs/branding.md#files)).                               |       |
+| `npm run icons`               | Export the PNG and ICO icons and the social image in `public/` from their SVG sources ([branding](docs/specs/branding.md#files)).          |       |
 
 Every command marked **Check** must pass before a PR ([Pull requests](docs/workflow.md#pull-requests)).
 
@@ -42,7 +42,7 @@ src/pages/            Routes; each file is a page (index.astro → /)
 src/layouts/          Page layouts (Layout.astro imports the global stylesheet)
 src/styles/           global.css: Tailwind and daisyUI
 src/assets/brand/     Logo and app icon sources (docs/specs/branding.md)
-public/               Static files served as-is: favicons, app icons, web app manifest
+public/               Static files served as-is: favicons, app icons, social image, web app manifest
 scripts/              export-icons.mjs (npm run icons)
 docs/                 Workflow, decisions, specs
 .github/workflows/    CI: checks and builds every PR, deploys develop and main
