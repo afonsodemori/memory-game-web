@@ -13,6 +13,7 @@ Guide for agents working in this repository. What the project is: [README.md](RE
 
 - VS Code devcontainer ([.devcontainer/](.devcontainer/)) with Node 24 and npm. No Docker inside the container.
 - `gh` is authenticated with a fine-grained token with limited permissions. If a call is refused, tell the developer instead of working around it.
+- Playwright MCP server (`playwright`, in [.mcp.json](.mcp.json)) with headless Chromium, installed by [.devcontainer/install.sh](.devcontainer/install.sh) ([why](docs/decisions.md#2026-12-10--playwright-mcp-as-agent-tooling-outside-packagejson)). To check a page visually, start the dev server (`npm run dev -- --background`) and use the MCP tools against http://localhost:4321: screenshots, phone widths, dark mode, console. Its output (screenshots, snapshots, logs) goes to `.playwright-mcp/`, which is git-ignored; the server can't write outside the repository. The `@playwright/mcp` version is pinned in both files; bump them together.
 - Cloudflare's CLI `cf` is a dev dependency ([why](docs/decisions.md#2026-12-09--install-cf-as-a-pinned-dev-dependency)); run it with `npx cf`. Deploys run in CI, not from here ([Environments](docs/workflow.md#environments)).
 
 ## Commands

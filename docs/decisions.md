@@ -9,6 +9,13 @@ Short log of decisions and why. Newest first. How to add or supersede an entry: 
 - **Alternatives:** The copy of sharp that Astro installs (undeclared, so an Astro update could remove it); Astro endpoints that render the icons at build time (nothing to re-export, but image code in `src/pages/` and image processing in every build); exporting by hand from a design tool (not repeatable).
 - **Consequences:** After changing a source SVG, run `npm run icons` and commit the results; runs are byte-identical. sharp ships native binaries, already in the tree through Astro. The script is JavaScript with `// @ts-check`, like `astro.config.mjs`: a TypeScript script would need `@types/node`, which is not a declared dependency.
 
+## 2026-12-10 — Playwright MCP as agent tooling outside package.json
+
+- **Context:** The devcontainer has no browser, so agents can't check layout, dark mode or the console; visual checks fell to the developer (#8, #9).
+- **Decision:** A project-scoped Playwright MCP server in `.mcp.json`, run with `npx @playwright/mcp@<pinned version>` (headless, isolated Chromium). The devcontainer installs Chromium with the Playwright CLI bundled in that same version, so the browser build matches.
+- **Alternatives:** `@playwright/test` as a dev dependency (end-to-end tests are a separate decision; agents still need a browser tool); Claude in Chrome or a desktop browser (only work in those clients, not in the devcontainer).
+- **Consequences:** Not in `package.json` or CI. The version is pinned in `.mcp.json` and `.devcontainer/install.sh`; bump both together. Chromium and its libraries add about 700 MB to the container.
+
 ## 2026-12-09 — Install cf as a pinned dev dependency
 
 - **Context:** CI deploys with Cloudflare's `cf` CLI, and `cloudflare.config.ts` imports from `cf/config`, so the package must be installed in the project (#4).
