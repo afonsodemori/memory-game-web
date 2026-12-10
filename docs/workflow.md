@@ -12,7 +12,7 @@ How we work on this project. The reasons behind these rules are in [decisions.md
 
 1. **Plan.** The developer starts in Plan mode with an idea, a brainstorm or a well-defined feature. The agent asks questions and challenges anything unusual.
 2. **Issue.** When the plan is accepted, the agent opens a GitHub Issue holding it ([Issues](#issues)).
-3. **Implement.** "Implement #N" is enough for any agent or developer, with no re-planning: branch off `develop` ([Branches](#branches)), write code and tests, update the docs ([Documentation](#documentation)), run the checks, commit ([Commits](#commits)). If the plan no longer fits the code or the docs, stop and ask; record the agreed change as a comment on the Issue.
+3. **Implement.** "Implement #N" is enough for any agent or developer, with no re-planning: branch off `develop` ([Branches](#branches)), write code and tests, write any new text in English only ([Translations](#translations)), update the docs ([Documentation](#documentation)), run the checks, commit ([Commits](#commits)). If the plan no longer fits the code or the docs, stop and ask; record the agreed change as a comment on the Issue.
 4. **Push and PR**, when the developer asks ([Pull requests](#pull-requests)).
 5. **Merge.** The developer merges, or the agent when asked.
 
@@ -21,6 +21,10 @@ How we work on this project. The reasons behind these rules are in [decisions.md
 - **Title:** short and plain. **Body:** the accepted plan: Context, Approach, Files, Docs to update, Verification.
 - **Labels** by change type: `enhancement` (feature), `bug` (fix), `documentation` (docs), `chore` (tooling, CI, maintenance); add `accessibility` when it applies. Use a milestone if one fits. Ask before creating labels or milestones.
 - While open, an Issue may be edited or commented on. Once closed, it is a frozen snapshot of the plan: never update it to reflect later changes; open a new Issue that references it. The living documentation is `docs/` ([Documentation](#documentation)).
+
+## Translations
+
+Every task writes its text in en-US only. Translating it is a separate task: one per locale when many keys are missing, or one for several locales when few are. How to write, translate and plan: [translation.md](translation.md).
 
 ## Branches
 
@@ -80,14 +84,15 @@ The [CI workflow](../.github/workflows/ci.yml) deploys with `cf` on every push t
 
 `docs/` is the source of truth. Code and the docs it affects change in the same PR.
 
-| Where                        | Holds                                                     |
-| ---------------------------- | --------------------------------------------------------- |
-| [README.md](../README.md)    | Entry point for people.                                   |
-| [AGENTS.md](../AGENTS.md)    | Entry point for agents: environment, commands, structure. |
-| [workflow.md](workflow.md)   | How we work (this file).                                  |
-| [decisions.md](decisions.md) | Log of decisions and why.                                 |
-| `docs/specs/<feature>.md`    | Current behavior of one feature.                          |
-| GitHub Issues                | Plans, frozen once closed ([Issues](#issues)).            |
+| Where                            | Holds                                                       |
+| -------------------------------- | ----------------------------------------------------------- |
+| [README.md](../README.md)        | Entry point for people.                                     |
+| [AGENTS.md](../AGENTS.md)        | Entry point for agents: environment, commands, structure.   |
+| [workflow.md](workflow.md)       | How we work (this file).                                    |
+| [decisions.md](decisions.md)     | Log of decisions and why.                                   |
+| [translation.md](translation.md) | Writing and translating text; the style guide per language. |
+| `docs/specs/<feature>.md`        | Current behavior of one feature.                            |
+| GitHub Issues                    | Plans, frozen once closed ([Issues](#issues)).              |
 
 - Each fact has one home. Everywhere else, link to it with a relative link to the section anchor, e.g. `[merge methods](workflow.md#pull-requests)`, instead of restating it.
 - Write concisely.

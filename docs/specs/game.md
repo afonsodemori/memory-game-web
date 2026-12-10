@@ -1,6 +1,6 @@
 # Game
 
-A single-player memory game in the home page's `main` area ([Game.astro](../../src/components/Game.astro)). The rules and data are framework-free TypeScript in [src/game/](../../src/game/).
+A single-player memory game in the home page's `main` area ([Game.astro](../../src/components/Game.astro)). The rules and data are framework-free TypeScript in [src/game/](../../src/game/), with no text: every text comes from the page's messages ([translation](../translation.md)). Text is quoted here in English; every locale shows its translation.
 
 ## Cards
 
@@ -14,14 +14,14 @@ The cards come from the CDN, loaded by the browser ([why](../decisions.md#2026-1
 
 The catalog is a list of categories: `[{ "category": "animals", "cards": ["bee.jpg", …] }, …]`. Categories and their cards change on the CDN without a deploy. Entries that aren't a non-empty `category` name with a `cards` list are skipped, as are card names that aren't non-empty text.
 
-Names come from slugs: words split on `-` or `_`, each capitalized, without the file extension. `animals` is "Animals", `polar-bear.jpg` "Polar Bear".
+Names come from slugs: words split on `-` or `_`, each capitalized, without the file extension. `animals` is "Animals", `polar-bear.jpg` "Polar Bear". They are English in every locale ([languages](i18n.md#not-translated)).
 
 ## Category and difficulty
 
 A toolbar above the board holds two selects and a Restart button, all disabled until the catalog loads. Changing a select deals a new game at once, with no confirmation, even mid-game.
 
 - **Category:** every category with enough cards for Easy, in catalog order. The first one is selected on load.
-- **Difficulty:** Medium on load. A difficulty that needs more pairs than the category has cards is disabled; if the selected one becomes disabled, the largest that fits is selected.
+- **Difficulty:** Medium on load. Each option shows the name and the grid: "Medium (4×4)". A difficulty that needs more pairs than the category has cards is disabled; if the selected one becomes disabled, the largest that fits is selected.
 
 | Difficulty | Grid  | Cards | Pairs |
 | ---------- | ----- | ----- | ----- |
@@ -56,13 +56,13 @@ The board shows a spinner while the catalog and the deal's images (card backs in
 
 The toolbar shows "Moves" and "Time" after Restart (on their own line where the toolbar is too narrow).
 
-- **Moves:** one per turn, counted when its second card turns up.
-- **Time:** `m:ss`, minutes not rolling over into hours. It starts at the deal's first flip, stops when the last pair is matched, and keeps running while the tab is hidden.
+- **Moves:** one per turn, counted when its second card turns up, in the locale's number format.
+- **Time:** `m:ss` in every locale, minutes not rolling over into hours. It starts at the deal's first flip, stops when the last pair is matched, and keeps running while the tab is hidden.
 - A new deal resets both to 0 and 0:00.
 
 ## Win and restart
 
-- When the last pair is matched, a modal dialog opens: "All pairs found!" and "12 moves in 1:23.", with "Play again" (focused) and "Close". Close, Escape or a click outside the dialog closes it, leaving the finished board.
+- When the last pair is matched, a modal dialog opens: "All pairs found!" and "12 moves in 1:23." ("1 move" for one), with "Play again" (focused) and "Close". Close, Escape or a click outside the dialog closes it, leaving the finished board.
 - **Play again** and the toolbar's **Restart** deal a new game with the same category and difficulty, with no confirmation, even mid-game.
 
 ## Accessibility

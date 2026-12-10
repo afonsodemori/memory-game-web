@@ -2,6 +2,34 @@
 
 Short log of decisions and why. Newest first. How to add or supersede an entry: [workflow.md](workflow.md#decisions-log).
 
+## 2026-12-10 — Localized URLs with English at the root
+
+- **Context:** The site needs 13 locales: en-US plus es-ES, pt-BR, fr-FR, it-IT, ca-ES, el-GR, zh-CN, hi-IN, ko-KR, de-DE, ru-RU and ja-JP, with English as the fallback (#21).
+- **Decision:** Each locale has its pages under its two-letter code (`/es/`), English at the root; `/en/…` redirects to `/…` with Cloudflare's `_redirects`. Pages are built per live locale from `src/pages/[...locale]/` with `getStaticPaths` over `LOCALES` in `src/i18n/locales.ts`, not Astro's `i18n` config. Every task writes English only; translations are separate tasks, and a locale goes live in its first one ([translation.md](translation.md)).
+- **Alternatives:** Astro's `i18n` routing (its preferred locale, redirects and fallback need on-demand rendering, and it adds a second list of locales in `astro.config.mjs`); `/en/` for English with `/` as a language picker (an extra hop for most visitors); all locales live at once, showing English until translated (Japanese browsers would land on English text marked as Japanese).
+- **Consequences:** English is always ahead; until the next translation task, new text shows in English in the other locales. The `/en` redirect works only on Cloudflare, not in dev or preview.
+
+## 2026-12-10 — Pick the language at / in the browser
+
+- **Context:** Visitors to `/` who haven't chosen a language should get their browser's, and the site is static (#21).
+- **Decision:** An inline script in the `<head>` of `/` picks the saved choice (`localStorage`) or the first browser language whose language and script match a live locale, and replaces the page before it paints. The language menu saves the choice.
+- **Alternatives:** A Cloudflare Worker that reads a cookie or `Accept-Language` and answers with a 302 (no flash and works without JavaScript, but server code in a static site, and caching that varies by header); a module script (runs after the page paints).
+- **Consequences:** Without JavaScript, `/` is English. The pick function is serialized into the page with `toString()`, so it must stay self-contained.
+
+## 2026-12-10 — ICU messages with intl-messageformat
+
+- **Context:** Translations must reorder placeholders and use each language's plurals and number formats, without joining strings (#21).
+- **Decision:** Messages in ICU MessageFormat, formatted with `intl-messageformat` (FormatJS), a runtime dependency. It formats numbers and plurals with `Intl`.
+- **Alternatives:** Paraglide JS (compiled messages, but its own message format and a build plugin); `@messageformat/core` (compiles messages with `new Function`); a hand-written ICU subset (plural, select and number formatting by hand).
+- **Consequences:** About 10 KB gzipped more for the game's script, most of it the ICU parser. If that matters, pages could embed pre-parsed messages and the client could use the parser-free build.
+
+## 2026-12-10 — Translate the name; social image and manifest per locale
+
+- **Context:** "Memory Game" describes the game; it isn't a brand, so it is translated like any other text (#21). The social image and the web app manifest showed it in English.
+- **Decision:** The name is a message, always live text; the logo is the text-free mark, and the logo SVGs with the name as outlines are gone. Each locale's social image (`/og-image.png`, `/es/og-image.png`) and manifest are built from its messages by Astro endpoints at build time. The social image draws the name with sharp's text renderer (Pango and HarfBuzz), in a font from Google Fonts downloaded during the build with only the names' glyphs; it shrinks the name or wraps it onto two lines to fit. `@types/node` becomes a dev dependency for the Node APIs this uses.
+- **Alternatives:** Satori (the usual social image tool, but a new dependency and no auto-fit); committed PNGs exported by `npm run icons` (one more step to forget when a name changes); one English image and manifest for every locale.
+- **Consequences:** Builds download a few small font files from Google Fonts, as they already do for Space Grotesk. A new locale's image and manifest need no extra step.
+
 ## 2026-12-10 — Load Space Grotesk with Astro's Fonts API
 
 - **Context:** The site header shows the brand name as HTML text in Space Grotesk Bold ([branding](specs/branding.md#type)), and no web font was loaded (#18).
@@ -22,6 +50,7 @@ Short log of decisions and why. Newest first. How to add or supersede an entry: 
 - **Decision:** `scripts/export-icons.mjs`, run with `npm run icons`, renders them with sharp, added as a dev dependency. The exports are committed.
 - **Alternatives:** The copy of sharp that Astro installs (undeclared, so an Astro update could remove it); Astro endpoints that render the icons at build time (nothing to re-export, but image code in `src/pages/` and image processing in every build); exporting by hand from a design tool (not repeatable).
 - **Consequences:** After changing a source SVG, run `npm run icons` and commit the results; runs are byte-identical. sharp ships native binaries, already in the tree through Astro. The script is JavaScript with `// @ts-check`, like `astro.config.mjs`: a TypeScript script would need `@types/node`, which is not a declared dependency.
+- _Superseded in part 2026-12-10 (#21): the social image is rendered per locale at build time, not exported._
 
 ## 2026-12-10 — Playwright MCP as agent tooling outside package.json
 

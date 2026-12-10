@@ -1,0 +1,73 @@
+---
+// The language menu in the footer (docs/specs/i18n.md#language-menu), shown once two or more locales are live.
+// Links go to the same page in each locale; picking one saves it, so / opens in that language.
+import { getTranslator } from '../i18n/messages';
+import { getLocale, hreflang, LOCALES, localeUrl, splitLocale } from '../i18n/locales';
+
+interface Props {
+  locale: string;
+}
+
+const { locale } = Astro.props;
+const t = getTranslator(locale);
+const { path } = splitLocale(Astro.url.pathname);
+---
+
+{
+  LOCALES.length > 1 && (
+    <>
+      <span aria-hidden="true">·</span>
+      <nav aria-label={t('language.label')}>
+        <details class="dropdown dropdown-end dropdown-top">
+          <summary class="inline-flex link items-center gap-1 link-hover">
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              class="size-4"
+            >
+              <circle cx="12" cy="12" r="10" />
+              <path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+            </svg>
+            {getLocale(locale).name}
+          </summary>
+          <ul class="dropdown-content menu z-10 mb-2 w-48 rounded-box bg-base-100 p-2 shadow-lg">
+            {LOCALES.map((l) => (
+              <li>
+                <a
+                  href={localeUrl(l.code, path)}
+                  lang={l.tag}
+                  hreflang={hreflang(l)}
+                  aria-current={l.code === locale ? 'page' : undefined}
+                  class:list={{ 'menu-active': l.code === locale }}
+                  data-locale={l.code}
+                >
+                  {l.name}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </details>
+      </nav>
+    </>
+  )
+}
+
+<script>
+  import { LOCALE_STORAGE_KEY } from '../i18n/locales';
+
+  // Saves the picked language, so a later visit to / opens in it instead of the browser's language.
+  for (const link of document.querySelectorAll<HTMLAnchorElement>('a[data-locale]')) {
+    link.addEventListener('click', () => {
+      try {
+        localStorage.setItem(LOCALE_STORAGE_KEY, link.dataset.locale!);
+      } catch {
+        // Storage blocked: the link still works; / just follows the browser's language.
+      }
+    });
+  }
+</script>

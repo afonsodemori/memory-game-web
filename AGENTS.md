@@ -8,6 +8,7 @@ Guide for agents working in this repository. What the project is: [README.md](RE
 - [docs/decisions.md](docs/decisions.md): decisions and why. Read it before changing the stack or the process.
 - `docs/specs/<feature>.md`: current behavior, one file per feature ([rules](docs/workflow.md#specs)).
 - [docs/specs/branding.md](docs/specs/branding.md): logo files, icons, colors and theme. Read it before any visual or UI work.
+- [docs/translation.md](docs/translation.md): messages, English first, and the style guide per language. Read it before adding or changing any user-facing text.
 
 ## Environment
 
@@ -32,21 +33,24 @@ Run from the repository root.
 | `npm run test:watch`          | Run the unit tests in watch mode.                                                                                                          |       |
 | `npm run format`              | Format every file with Prettier.                                                                                                           |       |
 | `npm run format:check`        | Check formatting without writing.                                                                                                          | ✓     |
-| `npm run icons`               | Export the PNG and ICO icons and the social image in `public/` from their SVG sources ([branding](docs/specs/branding.md#files)).          |       |
+| `npm run icons`               | Export the PNG and ICO icons in `public/` from their SVG sources ([branding](docs/specs/branding.md#files)).                               |       |
+| `npm run i18n:status`         | List the keys each translation is missing ([translation](docs/translation.md#planning-translations)).                                      |       |
 
 Every command marked **Check** must pass before a PR ([Pull requests](docs/workflow.md#pull-requests)).
 
 ## Structure
 
 ```text
-src/pages/            Routes; each file is a page (index.astro → /)
+src/pages/            Routes; [...locale]/ builds each page per live locale (/, /es/…), plus the social image and manifest
 src/components/       Astro components, with their client-side scripts
 src/layouts/          Page layouts (Layout.astro imports the global stylesheet)
 src/styles/           global.css: Tailwind and daisyUI
-src/assets/brand/     Logo and app icon sources (docs/specs/branding.md)
-src/game/             Game logic: framework-free TypeScript, no DOM
-public/               Static files served as-is: favicons, app icons, social image, web app manifest
-scripts/              export-icons.mjs (npm run icons)
+src/assets/brand/     The mark (the logo) and app icon sources (docs/specs/branding.md)
+src/game/             Game logic: framework-free TypeScript, no DOM, no text
+src/i18n/             Locales, messages (messages/<code>.json), the translator and the language pick for /
+src/og/               Social image renderer (sharp), used at build time
+public/               Static files served as-is: favicons, app icons, _redirects
+scripts/              export-icons.mjs (npm run icons), i18n-status.mjs (npm run i18n:status)
 docs/                 Workflow, decisions, specs
 .github/workflows/    CI: checks and builds every PR, deploys develop and main
 cloudflare.config.ts  Worker config per environment (cf --mode staging|production)

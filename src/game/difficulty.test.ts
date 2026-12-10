@@ -10,12 +10,12 @@ const category = (size: number): Category => ({
 
 describe('DIFFICULTIES', () => {
   it('lists the grids from easiest to hardest', () => {
-    expect(DIFFICULTIES.map((d) => [d.name, d.short * d.long])).toEqual([
-      ['Easy', 12],
-      ['Medium', 16],
-      ['Hard', 24],
-      ['Expert', 36],
-      ['Insane', 48],
+    expect(DIFFICULTIES.map((d) => [d.id, d.short * d.long])).toEqual([
+      ['easy', 12],
+      ['medium', 16],
+      ['hard', 24],
+      ['expert', 36],
+      ['insane', 48],
     ]);
   });
 
