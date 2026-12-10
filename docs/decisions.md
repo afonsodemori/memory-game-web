@@ -2,6 +2,13 @@
 
 Short log of decisions and why. Newest first. How to add or supersede an entry: [workflow.md](workflow.md#decisions-log).
 
+## 2026-12-10 — Load the cards from the CDN at runtime
+
+- **Context:** Card images live on `cdn.memory-game.afonso.dev`, listed by category in `cards/all.json`. Categories and cards change independently of the site (#18).
+- **Decision:** The browser fetches `all.json` when the page loads, and preloads each deal's images before it can be played. The build holds no card data.
+- **Alternatives:** Fetch `all.json` at build time and embed it (no CORS and no loading state for the list, but new cards wait for a deploy, and every build depends on the CDN); card images in this repository (heavy, and new cards still need a deploy).
+- **Consequences:** New cards and categories show up without a deploy. The page needs loading and error states. The CDN's CORS list, kept in the CDN's configuration and not in this repository, must include every origin that serves the page: production, staging, and `localhost` and `127.0.0.1` on ports 4321 and 4322 for local work.
+
 ## 2026-12-10 — Export icons with a sharp script
 
 - **Context:** The favicon ICO and the app icon PNGs in `public/` are exports of SVG sources ([branding](specs/branding.md#files)). Exporting them by hand is easy to forget and hard to repeat.
