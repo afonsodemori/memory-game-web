@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Memory Game">
+  <!--
+    Memory Game app icon. Source of public/apple-touch-icon.png.
+    Brand rules: docs/specs/branding.md
+  -->
+  <title>Memory Game</title>
+  <defs>
+    <linearGradient id="app-icon-tile" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#312E81"/>
+      <stop offset="1" stop-color="#1E1B4B"/>
+    </linearGradient>
+    <linearGradient id="app-icon-face" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#F97316"/>
+      <stop offset="1" stop-color="#EA580C"/>
+    </linearGradient>
+    <linearGradient id="app-icon-back" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#6366F1"/>
+      <stop offset="1" stop-color="#4F46E5"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" fill="url(#app-icon-tile)"/>
+
+  <!-- Matched pair, face up -->
+  <g fill="url(#app-icon-face)">
+    <rect x="106" y="106" width="138" height="138" rx="30"/>
+    <rect x="268" y="268" width="138" height="138" rx="30"/>
+  </g>
+  <g fill="#FFFFFF" stroke="#FFFFFF" stroke-width="9" stroke-linejoin="round">
+    <path d="M175 142L199 175L175 208L151 175Z"/>
+    <path d="M337 304L361 337L337 370L313 337Z"/>
+  </g>
+
+  <!-- Face down -->
+  <g fill="url(#app-icon-back)">
+    <rect x="268" y="106" width="138" height="138" rx="30"/>
+    <rect x="106" y="268" width="138" height="138" rx="30"/>
+  </g>
+  <g fill="none" stroke="#FFFFFF" stroke-opacity="0.4" stroke-width="6" stroke-dasharray="6 4">
+    <rect x="286" y="124" width="102" height="102" rx="12" pathLength="240"/>
+    <rect x="124" y="286" width="102" height="102" rx="12" pathLength="240"/>
+  </g>
+</svg>

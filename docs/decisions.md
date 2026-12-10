@@ -2,6 +2,13 @@
 
 Short log of decisions and why. Newest first. How to add or supersede an entry: [workflow.md](workflow.md#decisions-log).
 
+## 2026-12-10 — Export icons with a sharp script
+
+- **Context:** The favicon ICO and the app icon PNGs in `public/` are exports of SVG sources ([branding](specs/branding.md#files)). Exporting them by hand is easy to forget and hard to repeat.
+- **Decision:** `scripts/export-icons.mjs`, run with `npm run icons`, renders them with sharp, added as a dev dependency. The exports are committed.
+- **Alternatives:** The copy of sharp that Astro installs (undeclared, so an Astro update could remove it); Astro endpoints that render the icons at build time (nothing to re-export, but image code in `src/pages/` and image processing in every build); exporting by hand from a design tool (not repeatable).
+- **Consequences:** After changing a source SVG, run `npm run icons` and commit the results; runs are byte-identical. sharp ships native binaries, already in the tree through Astro. The script is JavaScript with `// @ts-check`, like `astro.config.mjs`: a TypeScript script would need `@types/node`, which is not a declared dependency.
+
 ## 2026-12-09 — Install cf as a pinned dev dependency
 
 - **Context:** CI deploys with Cloudflare's `cf` CLI, and `cloudflare.config.ts` imports from `cf/config`, so the package must be installed in the project (#4).
