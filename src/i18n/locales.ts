@@ -27,6 +27,7 @@ export const LOCALES = [
   { code: 'ko', tag: 'ko-KR', name: '한국어', ogFont: 'Noto Sans KR' },
   { code: 'de', tag: 'de-DE', name: 'Deutsch', ogFont: 'Space Grotesk' },
   { code: 'ru', tag: 'ru-RU', name: 'Русский', ogFont: 'Noto Sans' },
+  { code: 'ja', tag: 'ja-JP', name: '日本語', ogFont: 'Noto Sans JP' },
 ] as const satisfies readonly Locale[];
 
 export type LocaleCode = (typeof LOCALES)[number]['code'];
