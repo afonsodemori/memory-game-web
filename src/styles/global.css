@@ -39,11 +39,11 @@
 
 /* Locale typography (docs/translation.md#typography). */
 
-/* Chinese: more line height where text can wrap, in the win dialog and the load error. */
-:lang(zh) :is(.modal-box, .alert) {
+/* Chinese and Hindi: more line height where text can wrap, in the win dialog and the load error. */
+:is(:lang(zh), :lang(hi)) :is(.modal-box, .alert) {
   line-height: 1.7;
 }
 
-:lang(zh) .modal-box h2 {
+:is(:lang(zh), :lang(hi)) .modal-box h2 {
   line-height: 1.5;
 }

@@ -60,7 +60,7 @@ A locale's first translation task:
 | ca   | ca-ES | Català    | tu (vosaltres) | Space Grotesk        | Joc de memòria (accent "memòria")      |
 | el   | el-GR | Ελληνικά  | εσύ            | Noto Sans            | Παιχνίδι μνήμης (accent "μνήμης")      |
 | zh   | zh-CN | 简体中文  | 你             | Noto Sans SC         | 记忆翻牌 (accent "翻牌")               |
-| hi   | hi-IN | हिन्दी     | आप             | Noto Sans Devanagari | Starting name: मेमोरी गेम                |
+| hi   | hi-IN | हिन्दी     | आप             | Noto Sans Devanagari | मेमोरी गेम (accent "गेम")                 |
 | ko   | ko-KR | 한국어    | 해요체         | Noto Sans KR         | Starting name: 카드 짝 맞추기          |
 | de   | de-DE | Deutsch   | du             | Space Grotesk        | Starting name: Gedächtnisspiel         |
 | ru   | ru-RU | Русский   | вы             | Noto Sans            | Starting name: Найди пару              |
