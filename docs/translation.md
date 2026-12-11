@@ -62,7 +62,7 @@ A locale's first translation task:
 | zh   | zh-CN | 简体中文  | 你             | Noto Sans SC         | 记忆翻牌 (accent "翻牌")               |
 | hi   | hi-IN | हिन्दी     | आप             | Noto Sans Devanagari | मेमोरी गेम (accent "गेम")                 |
 | ko   | ko-KR | 한국어    | 해요체         | Noto Sans KR         | 카드 짝 맞추기 (accent "짝 맞추기")    |
-| de   | de-DE | Deutsch   | du             | Space Grotesk        | Starting name: Gedächtnisspiel         |
+| de   | de-DE | Deutsch   | du             | Space Grotesk        | Gedächtnisspiel (accent "spiel")       |
 | ru   | ru-RU | Русский   | вы             | Noto Sans            | Starting name: Найди пару              |
 | ja   | ja-JP | 日本語    | です/ます      | Noto Sans JP         | Starting name: 神経衰弱                |
 
