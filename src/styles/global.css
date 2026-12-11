@@ -36,3 +36,14 @@
 @theme inline {
   --font-brand: var(--font-space-grotesk);
 }
+
+/* Locale typography (docs/translation.md#typography). */
+
+/* Chinese: more line height where text can wrap, in the win dialog and the load error. */
+:lang(zh) :is(.modal-box, .alert) {
+  line-height: 1.7;
+}
+
+:lang(zh) .modal-box h2 {
+  line-height: 1.5;
+}
