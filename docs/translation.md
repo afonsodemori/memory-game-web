@@ -63,7 +63,7 @@ A locale's first translation task:
 | hi   | hi-IN | हिन्दी     | आप             | Noto Sans Devanagari | मेमोरी गेम (accent "गेम")                 |
 | ko   | ko-KR | 한국어    | 해요체         | Noto Sans KR         | 카드 짝 맞추기 (accent "짝 맞추기")    |
 | de   | de-DE | Deutsch   | du             | Space Grotesk        | Gedächtnisspiel (accent "spiel")       |
-| ru   | ru-RU | Русский   | вы             | Noto Sans            | Starting name: Найди пару              |
+| ru   | ru-RU | Русский   | вы             | Noto Sans            | Найди пару (accent "пару")             |
 | ja   | ja-JP | 日本語    | です/ます      | Noto Sans JP         | Starting name: 神経衰弱                |
 
 The social image font draws the name in the [social image](specs/branding.md#social-image): Space Grotesk, the brand type, for the Latin alphabet; the Noto Sans family that has the script otherwise.
