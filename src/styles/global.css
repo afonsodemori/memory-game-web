@@ -39,18 +39,25 @@
 
 /* Locale typography (docs/translation.md#typography). */
 
-/* Chinese, Hindi and Korean: more line height where text can wrap, in the win dialog and the load error. */
-:is(:lang(zh), :lang(hi), :lang(ko)) :is(.modal-box, .alert) {
+/* Chinese, Hindi, Korean and Japanese: more line height where text can wrap, in the win dialog and the load error. */
+:is(:lang(zh), :lang(hi), :lang(ko), :lang(ja)) :is(.modal-box, .alert) {
   line-height: 1.7;
 }
 
-:is(:lang(zh), :lang(hi), :lang(ko)) .modal-box h2 {
+:is(:lang(zh), :lang(hi), :lang(ko), :lang(ja)) .modal-box h2 {
   line-height: 1.5;
 }
 
 /* Korean: wrap between words, never inside one. */
 :lang(ko) {
   word-break: keep-all;
+}
+
+/* Japanese: the strict line-breaking rules (no small kana or ー at a line start), and wrap between phrases
+   where the browser supports it (auto-phrase); elsewhere it wraps between characters. */
+:lang(ja) {
+  line-break: strict;
+  word-break: auto-phrase;
 }
 
 /* German: hyphenate running text (the win dialog, the load error), never buttons or labels. Set on the text
