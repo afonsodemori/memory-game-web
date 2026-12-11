@@ -54,7 +54,7 @@ A locale's first translation task:
 | ---- | ----- | --------- | -------------- | -------------------- | ----------------------------------- |
 | en   | en-US | English   | you            | Space Grotesk        | Memory Game (accent "Game")         |
 | es   | es-ES | Español   | tú (vosotros)  | Space Grotesk        | Juego de memoria (accent "memoria") |
-| pt   | pt-BR | Português | você           | Space Grotesk        | Starting name: Jogo da memória      |
+| pt   | pt-BR | Português | você           | Space Grotesk        | Jogo da memória (accent "memória")  |
 | fr   | fr-FR | Français  | tu             | Space Grotesk        | Starting name: Jeu de mémoire       |
 | it   | it-IT | Italiano  | tu             | Space Grotesk        | Starting name: Gioco della memoria  |
 | ca   | ca-ES | Català    | tu (vosaltres) | Space Grotesk        | Starting name: Joc de memòria       |
