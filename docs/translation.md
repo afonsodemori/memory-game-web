@@ -50,21 +50,21 @@ A locale's first translation task:
 
 ## Locales
 
-| Code | Tag   | Name      | Address        | Social image font    | Name                                |
-| ---- | ----- | --------- | -------------- | -------------------- | ----------------------------------- |
-| en   | en-US | English   | you            | Space Grotesk        | Memory Game (accent "Game")         |
-| es   | es-ES | Español   | tú (vosotros)  | Space Grotesk        | Juego de memoria (accent "memoria") |
-| pt   | pt-BR | Português | você           | Space Grotesk        | Jogo da memória (accent "memória")  |
-| fr   | fr-FR | Français  | tu             | Space Grotesk        | Jeu de mémoire (accent "mémoire")   |
-| it   | it-IT | Italiano  | tu             | Space Grotesk        | Starting name: Gioco della memoria  |
-| ca   | ca-ES | Català    | tu (vosaltres) | Space Grotesk        | Starting name: Joc de memòria       |
-| el   | el-GR | Ελληνικά  | εσύ            | Noto Sans            | Starting name: Παιχνίδι μνήμης      |
-| zh   | zh-CN | 简体中文  | 你             | Noto Sans SC         | Starting name: 记忆翻牌             |
-| hi   | hi-IN | हिन्दी     | आप             | Noto Sans Devanagari | Starting name: मेमोरी गेम             |
-| ko   | ko-KR | 한국어    | 해요체         | Noto Sans KR         | Starting name: 카드 짝 맞추기       |
-| de   | de-DE | Deutsch   | du             | Space Grotesk        | Starting name: Gedächtnisspiel      |
-| ru   | ru-RU | Русский   | вы             | Noto Sans            | Starting name: Найди пару           |
-| ja   | ja-JP | 日本語    | です/ます      | Noto Sans JP         | Starting name: 神経衰弱             |
+| Code | Tag   | Name      | Address        | Social image font    | Name                                   |
+| ---- | ----- | --------- | -------------- | -------------------- | -------------------------------------- |
+| en   | en-US | English   | you            | Space Grotesk        | Memory Game (accent "Game")            |
+| es   | es-ES | Español   | tú (vosotros)  | Space Grotesk        | Juego de memoria (accent "memoria")    |
+| pt   | pt-BR | Português | você           | Space Grotesk        | Jogo da memória (accent "memória")     |
+| fr   | fr-FR | Français  | tu             | Space Grotesk        | Jeu de mémoire (accent "mémoire")      |
+| it   | it-IT | Italiano  | tu             | Space Grotesk        | Gioco della memoria (accent "memoria") |
+| ca   | ca-ES | Català    | tu (vosaltres) | Space Grotesk        | Starting name: Joc de memòria          |
+| el   | el-GR | Ελληνικά  | εσύ            | Noto Sans            | Starting name: Παιχνίδι μνήμης         |
+| zh   | zh-CN | 简体中文  | 你             | Noto Sans SC         | Starting name: 记忆翻牌                |
+| hi   | hi-IN | हिन्दी     | आप             | Noto Sans Devanagari | Starting name: मेमोरी गेम                |
+| ko   | ko-KR | 한국어    | 해요체         | Noto Sans KR         | Starting name: 카드 짝 맞추기          |
+| de   | de-DE | Deutsch   | du             | Space Grotesk        | Starting name: Gedächtnisspiel         |
+| ru   | ru-RU | Русский   | вы             | Noto Sans            | Starting name: Найди пару              |
+| ja   | ja-JP | 日本語    | です/ます      | Noto Sans JP         | Starting name: 神経衰弱                |
 
 The social image font draws the name in the [social image](specs/branding.md#social-image): Space Grotesk, the brand type, for the Latin alphabet; the Noto Sans family that has the script otherwise.
 
