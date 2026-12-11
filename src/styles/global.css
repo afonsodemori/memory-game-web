@@ -52,3 +52,9 @@
 :lang(ko) {
   word-break: keep-all;
 }
+
+/* German: hyphenate running text (the win dialog, the load error), never buttons or labels. Set on the text
+   itself, since hyphens is inherited and the buttons sit beside it. */
+:lang(de) :is(.modal-box :is(h2, p), .alert > span) {
+  hyphens: auto;
+}
