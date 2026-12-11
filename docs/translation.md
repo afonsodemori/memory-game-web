@@ -58,7 +58,7 @@ A locale's first translation task:
 | fr   | fr-FR | Français  | tu             | Space Grotesk        | Jeu de mémoire (accent "mémoire")      |
 | it   | it-IT | Italiano  | tu             | Space Grotesk        | Gioco della memoria (accent "memoria") |
 | ca   | ca-ES | Català    | tu (vosaltres) | Space Grotesk        | Joc de memòria (accent "memòria")      |
-| el   | el-GR | Ελληνικά  | εσύ            | Noto Sans            | Starting name: Παιχνίδι μνήμης         |
+| el   | el-GR | Ελληνικά  | εσύ            | Noto Sans            | Παιχνίδι μνήμης (accent "μνήμης")      |
 | zh   | zh-CN | 简体中文  | 你             | Noto Sans SC         | Starting name: 记忆翻牌                |
 | hi   | hi-IN | हिन्दी     | आप             | Noto Sans Devanagari | Starting name: मेमोरी गेम                |
 | ko   | ko-KR | 한국어    | 해요체         | Noto Sans KR         | Starting name: 카드 짝 맞추기          |
